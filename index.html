@@ -4,18 +4,188 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Spieltermine und Sportveranstaltungen des FBC München und ASV München an einem Ort.">
-    <title>Münchner Sportkalender</title>
+    <meta name="theme-color" content="#0f172a">
+    <title>Münchner Sportkalender – FBC München & ASV München</title>
     <link rel="stylesheet" href="assets/styles.css">
     <script src="data/events.js" defer></script>
     <script src="assets/app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#kalender">Zum Kalender</a>
     <header class="site-header">
-      <a class="brand" href="./">Münchner Sportkalender</a>
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Münchner Sportkalender Startseite">
+          <span class="brand-mark" aria-hidden="true">MS</span>
+          <span class="brand-text">
+            <strong>Münchner Sportkalender</strong>
+            <small>FBC München · ASV München</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Hauptnavigation">
+          <a href="#kalender">Kalender</a>
+          <a href="#vereine">Vereine</a>
+          <a href="#quellen">Quellen</a>
+        </nav>
+      </div>
     </header>
-    <main id="app">
-      <h1>Sporttermine an einem Ort</h1>
-      <p>FBC München und ASV München.</p>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow">Lokaler Vereinssport in München</p>
+            <h1>Alle Spieltermine.<br><span>Ein Kalender.</span></h1>
+            <p class="hero-text">Floorball beim FBC München und Hockey beim ASV München – übersichtlich, filterbar und direkt mit den Originalquellen verknüpft.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#kalender">Termine entdecken</a>
+              <button class="button button-secondary" id="export-ics" type="button">ICS exportieren</button>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="Übersicht">
+            <div class="stat-card">
+              <strong id="stat-events">–</strong>
+              <span>Termine</span>
+            </div>
+            <div class="stat-card">
+              <strong>2</strong>
+              <span>Vereine</span>
+            </div>
+            <div class="stat-card stat-card-wide">
+              <strong id="stat-next">–</strong>
+              <span>Nächster Termin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="club-section" id="vereine" aria-labelledby="clubs-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Berücksichtigte Vereine</p>
+            <h2 id="clubs-title">Zwei Clubs. Ein Überblick.</h2>
+          </div>
+        </div>
+        <div class="club-grid">
+          <article class="club-card club-card-fbc">
+            <div class="club-card-top">
+              <span class="club-logo" aria-hidden="true">FBC</span>
+              <span class="badge badge-fbc">Floorball</span>
+            </div>
+            <h3>FBC München</h3>
+            <p>Herren, Damen und Jugend – von der Floorball-Bundesliga bis zu den regionalen Jugendligen.</p>
+            <a href="https://www.fbc-muenchen.de/" target="_blank" rel="noopener">Vereinsseite öffnen <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="club-card club-card-asv">
+            <div class="club-card-top">
+              <span class="club-logo" aria-hidden="true">ASV</span>
+              <span class="badge badge-asv">Hockey</span>
+            </div>
+            <h3>ASV München</h3>
+            <p>Herren, Damen und Jugend – Feldhockey und Hallenhockey in allen verfügbaren Ligen.</p>
+            <a href="https://www.asv-muc.de/" target="_blank" rel="noopener">Vereinsseite öffnen <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="calendar-section" id="kalender" aria-labelledby="calendar-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Veranstaltungskalender</p>
+            <h2 id="calendar-heading">Was steht an?</h2>
+          </div>
+          <p class="data-stand" id="data-stand"></p>
+        </div>
+
+        <div class="filters" role="search" aria-label="Termine filtern">
+          <label class="search-field">
+            <span class="sr-only">Suche</span>
+            <input id="filter-search" type="search" placeholder="Team, Gegner oder Halle suchen …" autocomplete="off">
+          </label>
+          <label class="filter-field">
+            <span>Verein</span>
+            <select id="filter-club">
+              <option value="all">Alle Vereine</option>
+              <option value="fbc">FBC München</option>
+              <option value="asv">ASV München</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Sportart</span>
+            <select id="filter-discipline">
+              <option value="all">Alle Sportarten</option>
+              <option value="Floorball">Floorball</option>
+              <option value="Hallenhockey">Hallenhockey</option>
+              <option value="Feldhockey">Feldhockey</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Mannschaft</span>
+            <select id="filter-group">
+              <option value="all">Alle Mannschaften</option>
+              <option value="herren">Herren</option>
+              <option value="damen">Damen</option>
+              <option value="jugend">Jugend</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Heim/Auswärts</span>
+            <select id="filter-home-away">
+              <option value="all">Alle</option>
+              <option value="heim">Heim</option>
+              <option value="auswaerts">Auswärts</option>
+              <option value="unbekannt">Nicht angegeben</option>
+            </select>
+          </label>
+          <label class="checkbox-field">
+            <input id="filter-favorites" type="checkbox">
+            <span>Nur Favoriten</span>
+          </label>
+          <button id="reset-filters" class="text-button" type="button">Filter zurücksetzen</button>
+        </div>
+
+        <div class="view-toolbar">
+          <p id="result-count" aria-live="polite"></p>
+          <div class="view-switch" role="group" aria-label="Ansicht wählen">
+            <button id="view-list" class="active" type="button" aria-pressed="true">Liste</button>
+            <button id="view-calendar" type="button" aria-pressed="false">Kalender</button>
+          </div>
+        </div>
+
+        <div id="event-list" class="event-list"></div>
+
+        <div id="calendar-view" class="calendar-view" hidden>
+          <div class="calendar-header">
+            <button id="calendar-prev" class="icon-button" type="button" aria-label="Vorheriger Monat">←</button>
+            <h3 id="calendar-title"></h3>
+            <button id="calendar-next" class="icon-button" type="button" aria-label="Nächster Monat">→</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+          <div id="calendar-day-events" class="calendar-day-events"></div>
+        </div>
+      </section>
+
+      <section class="sources-section" id="quellen" aria-labelledby="sources-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Transparente Daten</p>
+            <h2 id="sources-heading">Quellen & Hinweise</h2>
+          </div>
+        </div>
+        <p class="sources-intro">Die Termine werden aus den verlinkten Vereins-, Verbands- und Ligaseiten übernommen. Bei kurzfristigen Änderungen gilt der jeweilige Originalplan.</p>
+        <ul id="source-list" class="source-list"></ul>
+        <p class="hint">Einträge ohne eindeutig benannten Gegner oder mit mehreren Uhrzeiten zeigen den originalen Spielplantext in der Notiz. Trainings und Camps sind in diesem ersten Stand nicht enthalten.</p>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Münchner Sportkalender</strong>
+        <p>Lokaler Vereinssport sichtbar gemacht.</p>
+      </div>
+      <p>Keine weiteren Vereine und keine allgemeinen Sportveranstaltungen.</p>
+    </footer>
   </body>
 </html>
