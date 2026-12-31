@@ -45,8 +45,13 @@ python3 -m http.server 8000
 
 Danach die Website über `http://localhost:8000` öffnen.
 
+## Einzelne HTML-Datei
+
+`muenchner-sportkalender.html` enthält HTML, CSS, JavaScript und Termindaten vollständig eingebettet und kann direkt im Browser geöffnet werden.
+
 ## Projektstruktur
 
+- `muenchner-sportkalender.html` – eigenständige Website in einer Datei
 - `index.html` – Seitenstruktur
 - `assets/styles.css` – responsives Design
 - `assets/app.js` – Filter, Kalender, Favoriten und ICS-Export
