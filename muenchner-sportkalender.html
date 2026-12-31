@@ -1,0 +1,4816 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Zentraler Spielkalender für Hockey und Floorball in München, Oberbayern und Bayern.">
+    <meta name="theme-color" content="#0b4f6c">
+    <title>Sportkalender München – Hockey & Floorball</title>
+    <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6b76;
+  --border: #d9dee3;
+  --accent: #0b4f6c;
+  --accent-dark: #083c53;
+  --hockey: #046d53;
+  --floorball: #9a4b00;
+  --focus: #0b6bcb;
+  --radius: 6px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: var(--radius);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-badge {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.brand-title,
+.brand-sub {
+  display: block;
+}
+
+.brand-title {
+  font-weight: 700;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  padding: 0.35rem 0.6rem;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.site-nav a:hover {
+  background: var(--bg);
+}
+
+.site-nav a[aria-current="page"] {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+main.container {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.tab,
+.btn,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn {
+  border-radius: var(--radius);
+}
+
+.btn-ghost {
+  color: var(--accent);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+#export-ics {
+  margin-left: auto;
+  border-radius: var(--radius);
+}
+
+.filter-panel {
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.filter-panel > summary {
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-panel > summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.45rem;
+}
+
+.filter-panel[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.filter-form {
+  padding: 0 0.9rem 0.9rem;
+}
+
+.search-field {
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+input[type="search"],
+select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.55rem;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+}
+
+.filter-field {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.filter-field > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.checkbox-field {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.checkbox-field input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.result-summary,
+.data-stand,
+.sources-intro,
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.result-summary {
+  margin: 0.4rem 0 0.8rem;
+}
+
+.day-group {
+  margin-bottom: 1.1rem;
+}
+
+.day-heading {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.game-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.game-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.game-link {
+  display: grid;
+  grid-template-columns: 4.2rem 8.5rem minmax(0, 1fr);
+  gap: 0.35rem 0.8rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.game-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-sport {
+  align-self: start;
+  padding: 0.1rem 0.3rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sport-hockey {
+  color: var(--hockey);
+}
+
+.sport-floorball {
+  color: var(--floorball);
+}
+
+.game-teams {
+  font-size: 0.98rem;
+}
+
+.game-meta {
+  grid-column: 3 / -1;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.game-actions {
+  grid-column: 3 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.game-actions a,
+.favorite-button {
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.favorite-button[aria-pressed="true"] {
+  color: #8a5a00;
+}
+
+.event-note {
+  grid-column: 3 / -1;
+  margin: 0;
+  color: #8a5a00;
+  font-size: 0.82rem;
+}
+
+.event-note summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.event-note p {
+  margin: 0.35rem 0 0;
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem;
+}
+
+.empty-state p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.calendar-view {
+  padding: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calendar-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  text-transform: capitalize;
+}
+
+.icon-button {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar-weekdays span {
+  padding: 0.45rem 0.25rem;
+}
+
+.calendar-grid {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.calendar-day {
+  min-height: 92px;
+  padding: 0.45rem;
+  position: relative;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background: #f2f6f8;
+}
+
+.calendar-day.other-month {
+  color: #94a3b8;
+  background: #fafafa;
+}
+
+.calendar-day.today .day-number {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.calendar-day.selected {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.day-number {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.day-events {
+  margin-top: 0.3rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.day-event {
+  overflow: hidden;
+  padding: 0.15rem 0.3rem;
+  color: var(--floorball);
+  background: #fff7ed;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-event[data-club="asv"] {
+  color: var(--hockey);
+  background: #ecfdf5;
+}
+
+.more-events {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.calendar-day-events {
+  margin-top: 1rem;
+}
+
+.calendar-day-events h4 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.club-section,
+.sources-section {
+  margin-top: 2rem;
+}
+
+.club-section h2,
+.sources-section h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.6rem;
+}
+
+.club-card {
+  padding: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.club-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.club-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.club-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.source-list {
+  margin: 0.8rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.source-list a {
+  height: 100%;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.source-list a:hover {
+  border-color: var(--accent);
+}
+
+.hint {
+  padding: 0.6rem 0.8rem;
+  background: #fff8e6;
+  border-left: 4px solid #8a5a00;
+  border-radius: var(--radius);
+}
+
+.site-footer {
+  margin-top: 2rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner p {
+  margin: 0.2rem 0;
+}
+
+.footer-inner .credit {
+  color: #475569;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .brand-sub {
+    display: none;
+  }
+
+  #export-ics {
+    margin-left: 0;
+  }
+
+  .game-link {
+    grid-template-columns: 3.4rem 1fr;
+    grid-template-areas:
+      "time sport"
+      "teams teams"
+      "meta meta"
+      "actions actions"
+      "note note";
+  }
+
+  .game-time {
+    grid-area: time;
+  }
+
+  .game-sport {
+    grid-area: sport;
+    justify-self: end;
+  }
+
+  .game-teams {
+    grid-area: teams;
+  }
+
+  .game-meta,
+  .game-actions,
+  .event-note {
+    grid-column: auto;
+    grid-area: meta;
+  }
+
+  .game-actions {
+    grid-area: actions;
+  }
+
+  .event-note {
+    grid-area: note;
+  }
+
+  .calendar-day {
+    min-height: 58px;
+    padding: 0.3rem;
+  }
+
+  .day-event {
+    display: none;
+  }
+
+  .calendar-day.has-events::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.35rem;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#kalender">Zum Kalender</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Sportkalender München Startseite">
+          <span class="brand-badge" aria-hidden="true">SK</span>
+          <span class="brand-text">
+            <span class="brand-title">Sportkalender München</span>
+            <span class="brand-sub">Hockey & Floorball · München · Oberbayern · Bayern</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+          <a href="#kalender" aria-current="page">Kalender</a>
+          <a href="#vereine">Vereine</a>
+          <a href="#quellen">Quellen</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="kalender" class="container">
+      <h1 class="visually-hidden">Spielkalender Hockey und Floorball</h1>
+
+      <div class="view-tabs" role="group" aria-label="Kalenderansicht">
+        <button id="view-list" class="tab active" type="button" aria-pressed="true">Liste</button>
+        <button id="view-calendar" class="tab" type="button" aria-pressed="false">Kalender</button>
+        <button id="export-ics" class="btn btn-ghost" type="button">ICS exportieren</button>
+      </div>
+
+      <details class="filter-panel" open>
+        <summary>Filter</summary>
+        <div class="filter-form">
+          <label class="search-field">
+            <span class="sr-only">Suche</span>
+            <input id="filter-search" type="search" placeholder="Team, Gegner oder Halle suchen …" autocomplete="off">
+          </label>
+          <div class="filter-grid">
+            <label class="filter-field">
+              <span>Verein</span>
+              <select id="filter-club">
+                <option value="all">Alle Vereine</option>
+                <option value="fbc">FBC München</option>
+                <option value="asv">ASV München</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span>Sportart</span>
+              <select id="filter-discipline">
+                <option value="all">Alle Sportarten</option>
+                <option value="Floorball">Floorball</option>
+                <option value="Hallenhockey">Hallenhockey</option>
+                <option value="Feldhockey">Feldhockey</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span>Mannschaft</span>
+              <select id="filter-group">
+                <option value="all">Alle Mannschaften</option>
+                <option value="herren">Herren</option>
+                <option value="damen">Damen</option>
+                <option value="jugend">Jugend</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span>Heim/Auswärts</span>
+              <select id="filter-home-away">
+                <option value="all">Alle</option>
+                <option value="heim">Heim</option>
+                <option value="auswaerts">Auswärts</option>
+                <option value="unbekannt">Nicht angegeben</option>
+              </select>
+            </label>
+            <label class="checkbox-field">
+              <input id="filter-favorites" type="checkbox">
+              <span>Nur Favoriten</span>
+            </label>
+            <button id="reset-filters" class="btn btn-ghost" type="button">Zurücksetzen</button>
+          </div>
+        </div>
+      </details>
+
+      <p id="result-count" class="result-summary" aria-live="polite"></p>
+      <div id="event-list" class="event-list"></div>
+
+      <div id="calendar-view" class="calendar-view" hidden>
+        <div class="calendar-header">
+          <button id="calendar-prev" class="icon-button" type="button" aria-label="Vorheriger Monat">←</button>
+          <h3 id="calendar-title"></h3>
+          <button id="calendar-next" class="icon-button" type="button" aria-label="Nächster Monat">→</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div id="calendar-day-events" class="calendar-day-events"></div>
+      </div>
+
+      <section id="vereine" class="club-section" aria-labelledby="clubs-title">
+        <h2 id="clubs-title">Vereine</h2>
+        <div class="club-grid">
+          <article class="club-card">
+            <h3>FBC München</h3>
+            <p>Floorball: Herren, Damen und Jugend.</p>
+            <a href="https://www.fbc-muenchen.de/" target="_blank" rel="noopener">Vereinsseite ↗</a>
+          </article>
+          <article class="club-card">
+            <h3>ASV München</h3>
+            <p>Hockey: Feld und Halle, Herren, Damen und Jugend.</p>
+            <a href="https://www.asv-muc.de/" target="_blank" rel="noopener">Vereinsseite ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="quellen" class="sources-section" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Quellen & Hinweise</h2>
+        <p id="data-stand" class="data-stand"></p>
+        <p class="sources-intro">Termine aus Vereins-, Verbands- und Ligaseiten. Bei kurzfristigen Änderungen gilt der jeweilige Originalplan.</p>
+        <ul id="source-list" class="source-list"></ul>
+        <p class="hint">Einträge ohne eindeutig benannten Gegner oder mit mehreren Uhrzeiten zeigen den originalen Spielplantext in der Notiz. Trainings und Camps sind nicht enthalten.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Keine weiteren Vereine und keine allgemeinen Sportveranstaltungen.</p>
+        <p class="credit">Erstellt mit <strong>Vibe Code</strong> von Mistral AI</p>
+      </div>
+    </footer>
+    <script>
+'use strict';
+
+window.SPORT_KALENDER_META = {
+  "dataStand": "2026-12-30",
+  "quellen": [
+    {
+      "name": "FBC München – Veranstaltungskalender",
+      "url": "https://www.fbc-muenchen.de/"
+    },
+    {
+      "name": "Floorball Facts – FBC München",
+      "url": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+    },
+    {
+      "name": "Floorballflash – W-IFL Damen",
+      "url": "https://floorballflash.at/competition/739/games"
+    },
+    {
+      "name": "ASV München – Spielplan",
+      "url": "https://www.asv-muc.de/aktuelles/spielplan.php"
+    },
+    {
+      "name": "ASV München – Gesamtspielplan Halle 2026/2027",
+      "url": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+    },
+    {
+      "name": "hessenschau – Feldhockey 2. Bundesliga Süd",
+      "url": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+    },
+    {
+      "name": "Bayerischer Hockey-Verband",
+      "url": "https://bayern.hockey.de/"
+    }
+  ]
+};
+
+window.SPORT_KALENDER_EVENTS = [
+  {
+    "id": "asv-herren-2027-01-09-frankfurt",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga",
+    "date": "2027-01-09",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "SC Frankfurt 1880",
+    "awayTeam": "ASV München",
+    "venue": "Franz-Böhm-Schule, Eichendorffstraße 67-69, 60320 Frankfurt",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "fbc-herren-2027-01-09-leipzig",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren I",
+    "group": "herren",
+    "competition": "1. Floorball Bundesliga Herren",
+    "date": "2027-01-09",
+    "time": "18:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "MFBC Leipzig",
+    "awayTeam": "FBC München",
+    "venue": "Schulcampus Dösner Weg, Leipzig",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "fbc-herren-2027-01-10-weissenfels",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren I",
+    "group": "herren",
+    "competition": "1. Floorball Bundesliga Herren",
+    "date": "2027-01-10",
+    "time": "16:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "UHC Sparkasse Weißenfels",
+    "awayTeam": "FBC München",
+    "venue": "Sporthalle West, Weißenfels",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-15-aa-17",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-15",
+    "time": "16:30",
+    "endTime": "21:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Petrarca / Freud 1. - 4.",
+    "eventType": "turnier",
+    "note": "Finalrunde Petrarca / Freud 1. - 4., 16.30 - 21.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u15-ii-2027-01-16-0900",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15 II",
+    "group": "jugend",
+    "competition": "Verbandsliga Bayern U15 Junioren KF",
+    "date": "2027-01-16",
+    "time": "09:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "VfL Red Hocks Kaufering I",
+    "awayTeam": "FBC München II",
+    "venue": "Amendingen, Memmingen-Amendingen",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-k-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A2 / mU14",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-16",
+    "time": "10:00",
+    "endTime": "14:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Mars, 4. - 6., 10.00 - 14.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u15-i-2027-01-16-1010",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15 I",
+    "group": "jugend",
+    "competition": "Verbandsliga Bayern U15 Junioren KF",
+    "date": "2027-01-16",
+    "time": "10:10",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München I",
+    "awayTeam": "SV Amendingen Stadtbach Piranhas",
+    "venue": "Amendingen, Memmingen-Amendingen",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "fbc-u15-ii-2027-01-16-1120",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15 II",
+    "group": "jugend",
+    "competition": "Verbandsliga Bayern U15 Junioren KF",
+    "date": "2027-01-16",
+    "time": "11:20",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München II",
+    "awayTeam": "SG Ingolstadt / Wörth",
+    "venue": "Amendingen, Memmingen-Amendingen",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "fbc-herren-kf-2027-01-16-1130",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren KF",
+    "group": "herren",
+    "competition": "Verbandsliga Bayern Herren KF",
+    "date": "2027-01-16",
+    "time": "11:30",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "VfL Red Hocks Kaufering",
+    "awayTeam": "FBC München",
+    "venue": "Bildungscampus Riem, München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "fbc-u15-i-2027-01-16-1230",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15 I",
+    "group": "jugend",
+    "competition": "Verbandsliga Bayern U15 Junioren KF",
+    "date": "2027-01-16",
+    "time": "12:30",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "VfL Red Hocks Kaufering I",
+    "awayTeam": "FBC München I",
+    "venue": "Amendingen, Memmingen-Amendingen",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-j-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A1 / mU14",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-16",
+    "time": "13:30",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gaißacher 5. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gaißacher 5. - 6., 13.30 - 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-herren-2027-01-16-ruesselsheim",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga",
+    "date": "2027-01-16",
+    "time": "15:30",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "Rüsselsheimer RK",
+    "venue": "Heidemannhalle, Paul-Hindemith-Allee 7, 80939 München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "fbc-herren-kf-2027-01-16-1530",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren KF",
+    "group": "herren",
+    "competition": "Verbandsliga Bayern Herren KF",
+    "date": "2027-01-16",
+    "time": "15:30",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "SV Amendingen Stadtbach Piranhas",
+    "venue": "Bildungscampus Riem, München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-damen-2027-01-16-obermenzing",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Damen",
+    "group": "damen",
+    "competition": "Oberliga Bayern",
+    "date": "2027-01-16",
+    "time": "17:30",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "TuS Obermenzing II",
+    "venue": "Elektrahalle, Elektrastraße 61, 81925 München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "fbc-herren-2027-01-16-berlin-rockets",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren I",
+    "group": "herren",
+    "competition": "1. Floorball Bundesliga Herren",
+    "date": "2027-01-16",
+    "time": "18:00",
+    "endTime": "20:00",
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "Berlin Rockets",
+    "venue": "Bildungscampus Riem, Paul-Wassermann-Str. 16, 81829 München",
+    "eventType": "spiel",
+    "note": "Eintritt: 5 €",
+    "sourceName": "FBC München – Veranstaltungskalender",
+    "sourceUrl": "https://www.fbc-muenchen.de/event/1fbl_br/"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-c-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-16",
+    "time": "19:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "HCW",
+    "venue": "Petrarca",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-v-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E1 / U6",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-16",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "spiel",
+    "note": "Grandl, 10.00 10.40, 11.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-p-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C1 / mU10",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-16",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller",
+    "eventType": "spiel",
+    "note": "Peslmüller, 10.30 11.00, 12.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-ae-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-01-16",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "turnier",
+    "note": "Finalrunde, Bergson 09.40, 11.00, 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-16-an-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C1 / wU10",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-16",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra, 10.30 12.00, 14.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-ac-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B2 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-17",
+    "time": "09:00",
+    "endTime": "13:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Augsburg 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Augsburg 1. - 3., 09.00 - 13.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-h-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. B1 / mU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-17",
+    "time": "10:00",
+    "endTime": "14:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars, 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde Mars, 1. - 3. 10.00 - 14.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-ad-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B3 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-17",
+    "time": "10:00",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller 4. - 7.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Peslmüller 4. - 7., 10.00 - 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-ab-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": "13:00",
+    "endTime": "19:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Freud",
+    "eventType": "turnier",
+    "note": "Finalrunde, Freud 13.00 - 19.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-herren-ii-2027-01-17-wikinger",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Herren II",
+    "group": "herren",
+    "competition": "Regionalliga Süd Staffel Bayern",
+    "date": "2027-01-17",
+    "time": "13:15",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "PSV München Wikinger",
+    "awayTeam": "FBC München II",
+    "venue": "Postsportpark, München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-g-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": "13:30",
+    "endTime": "18:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Nibelungen",
+    "eventType": "turnier",
+    "note": "Finalrunde Nibelungen 13.30 - 18.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u15-damen-2027-01-17",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15 Juniorinnen",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U15 Juniorinnen KF",
+    "date": "2027-01-17",
+    "time": "13:30",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "SG Kaufering / Geiselbullach",
+    "venue": "Hugo-Kunzi-Halle, Stuttgart",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-l-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B1 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-01-17",
+    "time": "14:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera 1. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gera 1. - 6., 14.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-damen-2027-01-17-linz",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Damen",
+    "group": "damen",
+    "competition": "3 Nations W-IFL / ÖFBV Bundesliga Damen",
+    "date": "2027-01-17",
+    "time": "16:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "UHC Linz",
+    "awayTeam": "FBC München",
+    "venue": "Rennerschule, Linz",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorballflash",
+    "sourceUrl": "https://floorballflash.at/competition/739/games"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-f-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Damen",
+    "group": "damen",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 12.50 14.30, 16.10",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-d-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "3. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 3",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gym. Höki",
+    "eventType": "spiel",
+    "note": "Gym. Höki 15.40, 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-s-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D1 / mU8",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Freud",
+    "eventType": "spiel",
+    "note": "Freud, 10.00 10.40, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-ai-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B1 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "GW Gera",
+    "eventType": "turnier",
+    "note": "Finalrunden GW, 15.00 - 18.30 Gera, 10.00 - 13.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-aj-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B2 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "GW Gera",
+    "eventType": "turnier",
+    "note": "Finalrunden GW, 14.00 - 17.30 Gera, 10.00 - 13.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-am-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B5 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gym. Höki",
+    "eventType": "spiel",
+    "note": "Gym. Höki 11.00, 12.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-17-ar-19",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D1 / wU8",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-17",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 09.30 09.50, 10.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-m-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B2 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga II",
+    "date": "2027-01-23",
+    "time": "09:30",
+    "endTime": "13:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl 6. - 8.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Grandl 6. - 8., 09.30 - 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-k-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A2 / mU14",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-23",
+    "time": "10:00",
+    "endTime": "14:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "GW 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, GW 4. - 6., 10.00 - 14.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u17-2027-01-23-ingolstadt",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U17",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U17 Junioren",
+    "date": "2027-01-23",
+    "time": "11:50",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "ESV Ingolstadt Schanzer Ducks",
+    "venue": "Sportzentrum Kaufering, Kaufering",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-ah-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A4 / wU14",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": "13:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Mars 1. - 3., 13.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-ab-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-23",
+    "time": "13:00",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Nibelungen ZR-B in Nord",
+    "eventType": "turnier",
+    "note": "ZR-A, Nibelungen 13.00 - 18.00 ZR-B in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-herren-2027-01-23-hanau",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga",
+    "date": "2027-01-23",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "1. Hanauer THC",
+    "venue": "Heidemannhalle, Paul-Hindemith-Allee 7, 80939 München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-ai-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B1 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-23",
+    "time": "14:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "turnier",
+    "note": "Finalrunde Bergson, 14.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-aj-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B2 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-23",
+    "time": "14:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "turnier",
+    "note": "Finalrunde Bergson, 14.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-c-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": "15:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "TSV",
+    "awayTeam": "ASV München",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-damen-2027-01-23-wacker",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Damen",
+    "group": "damen",
+    "competition": "Oberliga Bayern",
+    "date": "2027-01-23",
+    "time": "17:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "HC Wacker München",
+    "awayTeam": "ASV München",
+    "venue": "Gaißacherhalle, Gaißacherstraße 8, 81371 München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-w-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E2 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars",
+    "eventType": "spiel",
+    "note": "Mars, 10.20 10.40, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-o-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B4 / mU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Reichenhall",
+    "eventType": "spiel",
+    "note": "Reichenhall, 11.00 12.30, 13.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-q-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C2 / mU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Augsburg",
+    "eventType": "spiel",
+    "note": "Augsburg, 10.30 11.00, 12.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-r-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C3 / mU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann",
+    "eventType": "spiel",
+    "note": "Heidemann, 10.00 11.00, 12.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-af-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A2 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga II",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Freud",
+    "eventType": "turnier",
+    "note": "Finalrunde, Freud 15.40, 17.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-ao-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C2 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera",
+    "eventType": "spiel",
+    "note": "Gera, 10.00 10.30, 12.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-23-ap-20",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C3 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-23",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller",
+    "eventType": "spiel",
+    "note": "Peslmüller, 10.30 11.30, 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u13-damen-2027-01-24",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U13 Juniorinnen",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U13 Juniorinnen KF",
+    "date": "2027-01-24",
+    "time": "09:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "SG Kaufering / Geiselbullach",
+    "awayTeam": "FBC München",
+    "venue": "Sportzentrum Kaufering, Kaufering",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "fbc-u15-2027-01-24-rohrdorf",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U15",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U15 Junioren",
+    "date": "2027-01-24",
+    "time": "09:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "SG Rohrdorf / Nordheim",
+    "venue": "Gymnasium-Halle Puchheim",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-ad-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B3 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-24",
+    "time": "09:20",
+    "endTime": "14:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gaißacher 4. - 7.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gaißacher 4. - 7., 09.20 - 14.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-ak-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B3 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": "10:00",
+    "endTime": "14:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars 1. - 4",
+    "eventType": "turnier",
+    "note": "Finalrunde, Mars 1. - 4, 10.00 - 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-al-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B4 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": "10:00",
+    "endTime": "14:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars 1. - 4",
+    "eventType": "turnier",
+    "note": "Finalrunde, Mars 1. - 4, 10.00 - 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-i-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. B2 / mU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-24",
+    "time": "11:00",
+    "endTime": "14:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Petrarca, 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde Petrarca, 4. - 6. 11.00 - 14.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-ae-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-01-24",
+    "time": "11:20",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera ZR-B in Nord",
+    "eventType": "turnier",
+    "note": "ZR-A, Gera 11.20 - 18.00 ZR-B in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-g-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-24",
+    "time": "11:30",
+    "endTime": "17:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann",
+    "eventType": "turnier",
+    "note": "BM, Heidemann 11.30 - 17.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-j-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A1 / mU14",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-24",
+    "time": "13:00",
+    "endTime": "18:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera 5. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gera 5. - 6., 13.00 - 18.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-ac-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B2 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-24",
+    "time": "13:00",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Grandl 1. - 3., 13.00 - 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-n-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B3 / mU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Ruppert 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Ruppert 4. - 6., 14.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-aa-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "endTime": "18:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord oder Finalrunde, Nibelungen 5. - 6.",
+    "eventType": "turnier",
+    "note": "BM in Nord oder Finalrunde, Nibelungen 5. - 6., 14.00 - 18.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-c-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": "18:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "ESV 2",
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-f-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Damen",
+    "group": "damen",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-24",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "GW",
+    "eventType": "spiel",
+    "note": "GW 11.50, 14.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-t-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D2 / mU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra, 10.20 10.40, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-as-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D2 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra, 10.00 10.40, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-24-at-21",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D3 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-24",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Augsburg",
+    "eventType": "spiel",
+    "note": "Augsburg, 10.00 10.40, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-k-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A2 / mU14",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-30",
+    "time": "10:00",
+    "endTime": "14:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Petrarca 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Petrarca, 4. - 6., 10.00 - 14.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-ah-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A4 / wU14",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-30",
+    "time": "10:00",
+    "endTime": "15:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Heidemann 1. - 3., 10.00 - 15.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-ag-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A3 / wU14",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-30",
+    "time": "13:00",
+    "endTime": "18:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gera 4. - 6., 13.00 - 18.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-damen-2027-01-30-vsv",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Damen",
+    "group": "damen",
+    "competition": "3 Nations W-IFL / ÖFBV Bundesliga Damen",
+    "date": "2027-01-30",
+    "time": "15:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "C.Hamp VSV Unihockey",
+    "venue": "Bildungscampus Riem, München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorballflash",
+    "sourceUrl": "https://floorballflash.at/competition/739/games"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-c-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-01-30",
+    "time": "19:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "GW",
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-x-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E3 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "spiel",
+    "note": "Grandl, 11.20 11.40, 12.00, 12.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-y-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E4 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "spiel",
+    "note": "Grandl, 11.40 12.00, 12.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-z-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E5 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "spiel",
+    "note": "Grandl, 10.00 10.20, 10.40, 11.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-ae-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord",
+    "eventType": "turnier",
+    "note": "BM in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-af-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A2 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga II",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "turnier",
+    "note": "Finalrunde, Grandl 14.00, 15.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-30-aq-22",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C4 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-30",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra, 10.30 11.30, 12.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-h-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. B1 / mU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-31",
+    "time": "10:00",
+    "endTime": "15:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra, 1. - 3.",
+    "eventType": "turnier",
+    "note": "Finalrunde Elektra, 1. - 3. 10.00 - 15.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-ai-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B1 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-31",
+    "time": "10:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Nibelungen",
+    "eventType": "turnier",
+    "note": "Finalrunde, Nibelungen 10.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-aj-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B2 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-31",
+    "time": "10:00",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Nibelungen",
+    "eventType": "turnier",
+    "note": "Finalrunde, Nibelungen 10.00 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-ad-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B3 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-01-31",
+    "time": "10:00",
+    "endTime": "15:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gaißacher 4. - 7.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Gaißacher 4. - 7., 10.00 - 15.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-ab-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-01-31",
+    "time": "11:30",
+    "endTime": "17:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": ". Heidemann",
+    "eventType": "turnier",
+    "note": "BM. Heidemann 11.30 - 17.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-damen-2027-01-31-schweinfurt",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Damen",
+    "group": "damen",
+    "competition": "Oberliga Bayern",
+    "date": "2027-01-31",
+    "time": "13:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "HC Schweinfurt",
+    "awayTeam": "ASV München",
+    "venue": "Spielort noch unbekannt",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-m-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B2 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga II",
+    "date": "2027-01-31",
+    "time": "13:30",
+    "endTime": "17:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller 7. - 8.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Peslmüller 7. - 8., 13.30 - 17.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-herren-2027-01-31-nuernberg",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "HG Nürnberg",
+    "awayTeam": "ASV München",
+    "venue": "Spielort noch unbekannt",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-l-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B1 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Ruppert 1. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunden, Ruppert 1. - 6., 14.00 - 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-u-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D3 / mU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-31",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gym. Höki",
+    "eventType": "spiel",
+    "note": "Gym. Höki, 10.00 10.20, 10.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-am-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B5 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-31",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Freud",
+    "eventType": "spiel",
+    "note": "Freud 14.00, 15.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-01-31-au-23",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D4 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-01-31",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gym. Höki",
+    "eventType": "spiel",
+    "note": "Gym. Höki, 11.00 11.20, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-06-ae-24",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-06-aa-24",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-06-ab-24",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-damen-2027-02-07-vsv",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Damen",
+    "group": "damen",
+    "competition": "3 Nations W-IFL / ÖFBV Bundesliga Damen",
+    "date": "2027-02-07",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "C.Hamp VSV Unihockey",
+    "awayTeam": "FBC München",
+    "venue": "Lind, Villach",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorballflash",
+    "sourceUrl": "https://floorballflash.at/competition/739/games"
+  },
+  {
+    "id": "asv-hallen-2027-02-07-ae-25",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-07-aa-25",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-07-ab-25",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-13-g-26",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-13",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-14-g-27",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-14",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "SM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-ai-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B1 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": "11:00",
+    "endTime": "16:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "ZR A + B, Freud",
+    "eventType": "turnier",
+    "note": "ZR A + B, Freud 11.00 - 16.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-aj-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B2 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": "11:00",
+    "endTime": "16:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "ZR A + B, Freud",
+    "eventType": "turnier",
+    "note": "ZR A + B, Freud 11.00 - 16.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-v-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E1 / U6",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars",
+    "eventType": "spiel",
+    "note": "Mars, 10.00 10.40, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-p-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C1 / mU10",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "SBR",
+    "eventType": "spiel",
+    "note": "SBR, 13.30 15.00, 16.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-ae-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-an-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C1 / wU10",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Petrarca",
+    "eventType": "spiel",
+    "note": "Petrarca, 10.00 11.30, 12.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-ao-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C2 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Mars",
+    "eventType": "spiel",
+    "note": "Mars, 12.30 13.30, 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-aa-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-20-ab-28",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-20",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder BPM in Nord",
+    "eventType": "turnier",
+    "note": "DM oder BPM in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-o-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B4 / mU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-02-21",
+    "time": "10:00",
+    "endTime": "13:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "GW, 1. - 4. oder Planegg, 5. - 8.",
+    "eventType": "turnier",
+    "note": "Finalrunden GW, 1. - 4. oder Planegg, 5. - 8. 10.00 - 13.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-i-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. B2 / mU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-02-21",
+    "time": "11:00",
+    "endTime": "14:15",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller, 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde Peslmüller, 4. - 6. 11.00 - 14.15",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-l-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B1 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-21",
+    "time": "11:00",
+    "endTime": "17:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "ZR A + B, Gaißacher",
+    "eventType": "turnier",
+    "note": "ZR A + B, Gaißacher 11.00 - 17.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-n-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B3 / mU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-21",
+    "time": "11:00",
+    "endTime": "14:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Partenkirchen 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunden, Partenkirchen 4. - 6., 11.00 - 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-damen-2027-02-21-rw",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "1. Damen",
+    "group": "damen",
+    "competition": "Oberliga Bayern",
+    "date": "2027-02-21",
+    "time": "12:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "RW München",
+    "venue": "Elektrahalle, Elektrastraße 61, 81925 München",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "ASV München – Spielplan",
+    "sourceUrl": "https://www.asv-muc.de/aktuelles/spielplan.php"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-ae-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A1 / wU14",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-21",
+    "time": "13:00",
+    "endTime": "17:45",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder BPM, Nibelungen",
+    "eventType": "turnier",
+    "note": "DM oder BPM, Nibelungen 13.00 - 17.45",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-ak-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B3 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-21",
+    "time": "14:00",
+    "endTime": "18:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann 1. - 4.",
+    "eventType": "turnier",
+    "note": "Finalrunde Heidemann 1. - 4., 14.00 - 18.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-al-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B4 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-21",
+    "time": "14:00",
+    "endTime": "18:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann 1. - 4.",
+    "eventType": "turnier",
+    "note": "Finalrunde Heidemann 1. - 4., 14.00 - 18.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-d-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "3. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 3",
+    "date": "2027-02-21",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra 14.50, 17.10",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-s-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D1 / mU8",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-21",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "ESV",
+    "eventType": "spiel",
+    "note": "ESV, 10.00 10.40, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-ar-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D1 / wU8",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-21",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Elektra",
+    "eventType": "spiel",
+    "note": "Elektra, 09.20 09.40, 10.00, 10.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-aa-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. A / wU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-21",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-21-ab-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B1 / wU16",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-21",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-c-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Aufstiegsspiel Nord - Süd",
+    "eventType": "turnier",
+    "note": "Aufstiegsspiel Nord - Süd",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-g-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-h-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. B1 / mU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gaißacher",
+    "eventType": "turnier",
+    "note": "B-Cup, Gaißacher",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-w-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E2 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 10.00 11.00, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-k-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. A2 / mU14",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord",
+    "eventType": "turnier",
+    "note": "B-Cup in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-q-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C2 / mU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 13.30 15.00, 16.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-r-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. C3 / mU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 13.30 14.30, 15.30, 16.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-27-ap-30",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C3 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-27",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Heidemann",
+    "eventType": "spiel",
+    "note": "Heidemann, 11.00 12.30, 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-ak-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B3 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": "10:00",
+    "endTime": "14:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Höki 1. - 4",
+    "eventType": "turnier",
+    "note": "Finalrunde, Höki 1. - 4, 10.00 - 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-al-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B4 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": "10:00",
+    "endTime": "14:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Höki 1. - 4",
+    "eventType": "turnier",
+    "note": "Finalrunde, Höki 1. - 4, 10.00 - 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-u17-gf-2027-02-28",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U17 Junioren GF",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U17 Junioren GF – 3. Spieltag",
+    "date": "2027-02-28",
+    "time": "10:00",
+    "endTime": "15:30",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bildungscampus Riem, Paul-Wassermann-Str. 16, 81829 München",
+    "eventType": "spieltag",
+    "note": "Kostenlos; Paarungen im Quellplan",
+    "sourceName": "FBC München – Veranstaltungskalender",
+    "sourceUrl": "https://www.fbc-muenchen.de/event/rl-u17-junioren-gf-2627-3/"
+  },
+  {
+    "id": "fbc-damen-2027-02-28-wfv",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Damen",
+    "group": "damen",
+    "competition": "3 Nations W-IFL / ÖFBV Bundesliga Damen",
+    "date": "2027-02-28",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "WFV",
+    "awayTeam": "FBC München",
+    "venue": "Alterlaa, Wien",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorballflash",
+    "sourceUrl": "https://floorballflash.at/competition/739/games"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-n-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B3 / mU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": "15:00",
+    "endTime": "18:00",
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller 4. - 6.",
+    "eventType": "turnier",
+    "note": "Finalrunde, Peslmüller 4. - 6., 15.00 - 18.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-c-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder Aufstiegsspiel Nord - Süd",
+    "eventType": "turnier",
+    "note": "oder Aufstiegsspiel Nord - Süd",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-g-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Jug. A / mU18",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Spielort nicht angegeben",
+    "eventType": "turnier",
+    "note": "DM",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-l-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. B1 / mU12",
+    "group": "jugend",
+    "competition": "Oberliga I",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder BPM in Nord",
+    "eventType": "turnier",
+    "note": "BM oder BPM in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-t-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D2 / mU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Partenkirchen",
+    "eventType": "spiel",
+    "note": "Partenkirchen 11.00, 11.20, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-ah-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. A4 / wU14",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gera",
+    "eventType": "turnier",
+    "note": "B-Cup, Gera",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-am-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B5 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller",
+    "eventType": "spiel",
+    "note": "Peslmüller 11.30, 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-as-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D2 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Grandl",
+    "eventType": "spiel",
+    "note": "Grandl, 15.00 15.40, 16.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-at-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D3 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "SBR",
+    "eventType": "spiel",
+    "note": "SBR, 12.20 12.40, 13.00",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-02-28-ac-31",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "w. Jug. B2 / wU16",
+    "group": "jugend",
+    "competition": "Verbandsliga",
+    "date": "2027-02-28",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord",
+    "eventType": "turnier",
+    "note": "B-Cup in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "fbc-damen-2027-03-06-dragons",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "Damen",
+    "group": "damen",
+    "competition": "3 Nations W-IFL / ÖFBV Bundesliga Damen",
+    "date": "2027-03-06",
+    "time": "15:00",
+    "endTime": "17:00",
+    "homeAway": "heim",
+    "homeTeam": "FBC München",
+    "awayTeam": "FBC Dragons",
+    "venue": "Bildungscampus Riem, Paul-Wassermann-Str. 16, 81829 München",
+    "eventType": "spiel",
+    "note": "Kostenlos",
+    "sourceName": "FBC München – Veranstaltungskalender",
+    "sourceUrl": "https://www.fbc-muenchen.de/event/w-ifl-fbcd/"
+  },
+  {
+    "id": "asv-hallen-2027-03-06-c-32",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-03-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Aufstiegsspiel Süd - Nord",
+    "eventType": "turnier",
+    "note": "Aufstiegsspiel Süd - Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-06-x-32",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E3 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 10.20 10.40, 11.00, 11.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-06-y-32",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E4 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "SBR",
+    "eventType": "spiel",
+    "note": "SBR, 13.20 13.40, 14.00, 14.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-06-z-32",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. + Mä. E5 / U6",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Bergson",
+    "eventType": "spiel",
+    "note": "Bergson, 10.00 10.20, 11.00, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-06-aq-32",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. C4 / wU10",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-06",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller",
+    "eventType": "spiel",
+    "note": "Peslmüller, 10.00 11.30, 12.30",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-c-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "2. Herren",
+    "group": "herren",
+    "competition": "Verbandsliga 1",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder Aufstiegsspiel Süd - Nord",
+    "eventType": "turnier",
+    "note": "oder Aufstiegsspiel Süd - Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-u-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Kn. D3 / mU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Gym. GW",
+    "eventType": "spiel",
+    "note": "Gym. GW, 10.40 11.20, 12.20, 12.40",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-ai-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B1 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "oder BPM in Nord",
+    "eventType": "turnier",
+    "note": "BM oder BPM in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-aj-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B2 / wU12",
+    "group": "jugend",
+    "competition": "Oberliga",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "BPM in Nord",
+    "eventType": "spiel",
+    "note": "BPM in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-ak-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B3 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord",
+    "eventType": "turnier",
+    "note": "B-Cup in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-al-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. B4 / wU12",
+    "group": "jugend",
+    "competition": "Verbandsliga 1",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "in Nord",
+    "eventType": "turnier",
+    "note": "B-Cup in Nord",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-hallen-2027-03-07-au-33",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Hallenhockey",
+    "team": "Mäd. D4 / wU8",
+    "group": "jugend",
+    "competition": "Verbandsliga 2",
+    "date": "2027-03-07",
+    "time": null,
+    "endTime": null,
+    "homeAway": "unbekannt",
+    "homeTeam": null,
+    "awayTeam": null,
+    "venue": "Peslmüller",
+    "eventType": "spiel",
+    "note": "Peslmüller, 10.00 10.40, 11.00, 11.20",
+    "sourceName": "ASV München – Gesamtspielplan Halle 2026/2027",
+    "sourceUrl": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-04-10",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-04-10",
+    "time": "14:30",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "Frankfurt 80",
+    "awayTeam": "ASV München",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "fbc-u13-2027-04-11-olching",
+    "club": "fbc",
+    "sport": "Floorball",
+    "discipline": "Floorball",
+    "team": "U13",
+    "group": "jugend",
+    "competition": "Regionalliga Süd U13 Junioren",
+    "date": "2027-04-11",
+    "time": "10:20",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "SG Puchheim / Ingolstadt",
+    "awayTeam": "FBC München",
+    "venue": "Mittelschule Olching",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "Floorball Facts",
+    "sourceUrl": "https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-04-17",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-04-17",
+    "time": "15:30",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "Zehlendorf",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-04-18",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-04-18",
+    "time": "11:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "TC BW Berlin",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-04-24",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-04-24",
+    "time": "16:00",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "Ludwigsburg",
+    "awayTeam": "ASV München",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-05-01",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-05-01",
+    "time": "12:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "Frankenthal",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-05-02",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-05-02",
+    "time": "12:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "Wiesbaden THC",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-05-09",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-05-09",
+    "time": "14:30",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "Lichterfelde",
+    "awayTeam": "ASV München",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-05-29",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-05-29",
+    "time": "14:00",
+    "endTime": null,
+    "homeAway": "heim",
+    "homeTeam": "ASV München",
+    "awayTeam": "K. Stuttgart",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  },
+  {
+    "id": "asv-feld-2-bundesliga-2027-06-06",
+    "club": "asv",
+    "sport": "Hockey",
+    "discipline": "Feldhockey",
+    "team": "1. Herren",
+    "group": "herren",
+    "competition": "2. Bundesliga Süd",
+    "date": "2027-06-06",
+    "time": "14:15",
+    "endTime": null,
+    "homeAway": "auswaerts",
+    "homeTeam": "HTC Nürnberg",
+    "awayTeam": "ASV München",
+    "venue": "Spielort nicht angegeben",
+    "eventType": "spiel",
+    "note": null,
+    "sourceName": "hessenschau – Feldhockey 2. Bundesliga Süd",
+    "sourceUrl": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
+  }
+];
+
+    </script>
+    <script>
+'use strict';
+
+const events = Array.isArray(window.SPORT_KALENDER_EVENTS) ? window.SPORT_KALENDER_EVENTS : [];
+const meta = window.SPORT_KALENDER_META || { dataStand: '', quellen: [] };
+const clubNames = { fbc: 'FBC München', asv: 'ASV München' };
+const groupNames = { herren: 'Herren', damen: 'Damen', jugend: 'Jugend' };
+const homeAwayNames = { heim: 'Heim', auswaerts: 'Auswärts', unbekannt: 'Nicht angegeben' };
+const elements = {};
+
+function parseDate(value) {
+  return new Date(`${value}T12:00:00`);
+}
+
+function toIsoDate(value) {
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, '0');
+  const day = String(value.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function startOfMonth(value) {
+  return new Date(value.getFullYear(), value.getMonth(), 1, 12);
+}
+
+function addMonths(value, amount) {
+  return new Date(value.getFullYear(), value.getMonth() + amount, 1, 12);
+}
+
+function getToday() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+}
+
+function formatDate(value, options = { day: '2-digit', month: '2-digit', year: 'numeric' }) {
+  return new Intl.DateTimeFormat('de-DE', options).format(parseDate(value));
+}
+
+function compareEvents(first, second) {
+  return first.date.localeCompare(second.date)
+    || (first.time || '23:59').localeCompare(second.time || '23:59')
+    || first.team.localeCompare(second.team)
+    || first.id.localeCompare(second.id);
+}
+
+function getUpcomingEvents() {
+  const today = getToday();
+  return events.filter(item => parseDate(item.date) >= today).sort(compareEvents);
+}
+
+function escapeHtml(value) {
+  const replacements = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+  return String(value ?? '').replace(/[&<>"']/g, character => replacements[character]);
+}
+
+function escapeIcs(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+function foldIcsLine(line) {
+  const chunks = [];
+  let remaining = line;
+  while (remaining.length > 75) {
+    chunks.push(remaining.slice(0, 75));
+    remaining = ` ${remaining.slice(75)}`;
+  }
+  chunks.push(remaining);
+  return chunks.join('\r\n');
+}
+
+function eventTitle(item) {
+  if (item.homeTeam && item.awayTeam) {
+    return `${item.homeTeam} – ${item.awayTeam}`;
+  }
+  return `${item.team} – ${item.competition}`;
+}
+
+function loadFavorites() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('muenchner-sportkalender-favoriten') || '[]');
+    return new Set(Array.isArray(stored) ? stored : []);
+  } catch {
+    return new Set();
+  }
+}
+
+const upcomingEvents = getUpcomingEvents();
+const sortedEvents = [...events].sort(compareEvents);
+const initialEvent = upcomingEvents[0] || sortedEvents[0];
+const state = {
+  search: '',
+  club: 'all',
+  discipline: 'all',
+  group: 'all',
+  homeAway: 'all',
+  favoritesOnly: false,
+  view: 'list',
+  favorites: loadFavorites(),
+  calendarMonth: initialEvent ? startOfMonth(parseDate(initialEvent.date)) : startOfMonth(getToday()),
+  selectedDate: initialEvent ? initialEvent.date : null
+};
+
+function saveFavorites() {
+  try {
+    localStorage.setItem('muenchner-sportkalender-favoriten', JSON.stringify([...state.favorites]));
+  } catch {
+    return;
+  }
+}
+
+function getFilteredEvents() {
+  const query = state.search.trim().toLocaleLowerCase('de');
+  return events.filter(item => {
+    if (state.club !== 'all' && item.club !== state.club) {
+      return false;
+    }
+    if (state.discipline !== 'all' && item.discipline !== state.discipline) {
+      return false;
+    }
+    if (state.group !== 'all' && item.group !== state.group) {
+      return false;
+    }
+    if (state.homeAway !== 'all' && item.homeAway !== state.homeAway) {
+      return false;
+    }
+    if (state.favoritesOnly && !state.favorites.has(item.id)) {
+      return false;
+    }
+    if (query) {
+      const haystack = [
+        clubNames[item.club],
+        item.team,
+        item.competition,
+        item.homeTeam,
+        item.awayTeam,
+        item.venue,
+        item.note,
+        item.discipline
+      ].join(' ').toLocaleLowerCase('de');
+      if (!haystack.includes(query)) {
+        return false;
+      }
+    }
+    return true;
+  }).sort(compareEvents);
+}
+
+function renderStats() {
+  elements.dataStand.textContent = meta.dataStand
+    ? `Datenstand: ${formatDate(meta.dataStand)} · ${events.length} Termine`
+    : `${events.length} Termine`;
+}
+
+function renderSources() {
+  elements.sourceList.innerHTML = (meta.quellen || []).map(source => `
+    <li>
+      <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">
+        <span>${escapeHtml(source.name)}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  `).join('');
+}
+
+function renderEventCards(items) {
+  return items.map(item => {
+    const favorite = state.favorites.has(item.id);
+    const timeLabel = item.time ? `${item.time}${item.endTime ? `–${item.endTime}` : ''}` : '—';
+    const sportClass = item.sport === 'Floorball' ? 'sport-floorball' : 'sport-hockey';
+    const note = item.note
+      ? `<details class="event-note"><summary>Details aus dem Spielplan</summary><p>${escapeHtml(item.note)}</p></details>`
+      : '';
+    return `
+      <article class="game-item" data-club="${escapeHtml(item.club)}" data-event-id="${escapeHtml(item.id)}">
+        <div class="game-link">
+          <span class="game-time">${escapeHtml(timeLabel)}</span>
+          <span class="game-sport ${sportClass}">${escapeHtml(item.discipline)}</span>
+          <div class="game-teams">${escapeHtml(eventTitle(item))}</div>
+          <div class="game-meta">${escapeHtml(clubNames[item.club])} · ${escapeHtml(item.team)} · ${escapeHtml(item.competition)} · ${escapeHtml(item.venue)} · ${escapeHtml(homeAwayNames[item.homeAway])}</div>
+          <div class="game-actions">
+            <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Quelle ↗</a>
+            <button class="favorite-button" type="button" data-favorite="${escapeHtml(item.id)}" aria-pressed="${favorite}">
+              ${favorite ? '★ Favorit' : '☆ Favorit'}
+            </button>
+          </div>
+          ${note}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderEmptyState() {
+  return `
+    <div class="empty-state">
+      <h3>Keine Termine gefunden</h3>
+      <p>Für die aktuelle Auswahl gibt es keine Einträge. Passe die Filter an oder setze sie zurück.</p>
+      <button class="btn btn-ghost" type="button" data-reset>Filter zurücksetzen</button>
+    </div>
+  `;
+}
+
+function renderEventList(items) {
+  if (!items.length) {
+    elements.eventList.innerHTML = renderEmptyState();
+    return;
+  }
+  const groups = new Map();
+  for (const item of items) {
+    if (!groups.has(item.date)) {
+      groups.set(item.date, []);
+    }
+    groups.get(item.date).push(item);
+  }
+  elements.eventList.innerHTML = [...groups.entries()].map(([day, dayEvents]) => `
+    <section class="day-group">
+      <h2 class="day-heading">
+        <time datetime="${escapeHtml(day)}">${escapeHtml(formatDate(day, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }))}</time>
+      </h2>
+      <div class="game-list">${renderEventCards(dayEvents)}</div>
+    </section>
+  `).join('');
+}
+
+function renderCalendarDayEvents(eventsByDate) {
+  if (!state.selectedDate) {
+    elements.calendarDayEvents.innerHTML = '';
+    return;
+  }
+  const dayEvents = eventsByDate.get(state.selectedDate) || [];
+  const title = formatDate(state.selectedDate, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  elements.calendarDayEvents.innerHTML = `
+    <h4>${escapeHtml(title)}</h4>
+    ${dayEvents.length
+      ? `<div class="game-list">${renderEventCards(dayEvents)}</div>`
+      : '<div class="empty-state"><h3>Keine Termine an diesem Tag</h3><p>Für diesen Tag sind keine Einträge nach den aktuellen Filtern vorhanden.</p></div>'}
+  `;
+}
+
+function renderCalendar(items) {
+  const year = state.calendarMonth.getFullYear();
+  const month = state.calendarMonth.getMonth();
+  elements.calendarTitle.textContent = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' })
+    .format(state.calendarMonth);
+  const eventsByDate = new Map();
+  for (const item of items) {
+    if (!eventsByDate.has(item.date)) {
+      eventsByDate.set(item.date, []);
+    }
+    eventsByDate.get(item.date).push(item);
+  }
+  const firstOfMonth = new Date(year, month, 1, 12);
+  const offset = (firstOfMonth.getDay() + 6) % 7;
+  const gridStart = new Date(year, month, 1 - offset, 12);
+  const today = toIsoDate(getToday());
+  let cells = '';
+  for (let index = 0; index < 42; index += 1) {
+    const day = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + index, 12);
+    const isoDay = toIsoDate(day);
+    const dayEvents = eventsByDate.get(isoDay) || [];
+    const classes = ['calendar-day'];
+    if (day.getMonth() !== month) {
+      classes.push('other-month');
+    }
+    if (isoDay === today) {
+      classes.push('today');
+    }
+    if (isoDay === state.selectedDate) {
+      classes.push('selected');
+    }
+    if (dayEvents.length) {
+      classes.push('has-events');
+    }
+    const visibleEvents = dayEvents.slice(0, 2).map(item => `
+      <span class="day-event" data-club="${escapeHtml(item.club)}">
+        ${escapeHtml(`${item.time ? `${item.time} ` : ''}${clubNames[item.club]} · ${item.team}`)}
+      </span>
+    `).join('');
+    const moreEvents = dayEvents.length > 2 ? `<span class="more-events">+${dayEvents.length - 2} weitere</span>` : '';
+    const label = `${formatDate(isoDay, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}, ${dayEvents.length} Termine`;
+    cells += `
+      <button class="${classes.join(' ')}" type="button" data-date="${escapeHtml(isoDay)}" aria-label="${escapeHtml(label)}">
+        <span class="day-number">${day.getDate()}</span>
+        <span class="day-events">${visibleEvents}${moreEvents}</span>
+      </button>
+    `;
+  }
+  elements.calendarGrid.innerHTML = cells;
+  renderCalendarDayEvents(eventsByDate);
+}
+
+function render() {
+  const filteredEvents = getFilteredEvents();
+  elements.resultCount.textContent = `${filteredEvents.length} von ${events.length} Terminen`;
+  elements.viewList.classList.toggle('active', state.view === 'list');
+  elements.viewCalendar.classList.toggle('active', state.view === 'calendar');
+  elements.viewList.setAttribute('aria-pressed', String(state.view === 'list'));
+  elements.viewCalendar.setAttribute('aria-pressed', String(state.view === 'calendar'));
+  elements.eventList.hidden = state.view !== 'list';
+  elements.calendarView.hidden = state.view !== 'calendar';
+  if (state.view === 'list') {
+    renderEventList(filteredEvents);
+  } else {
+    renderCalendar(filteredEvents);
+  }
+}
+
+function resetFilters() {
+  state.search = '';
+  state.club = 'all';
+  state.discipline = 'all';
+  state.group = 'all';
+  state.homeAway = 'all';
+  state.favoritesOnly = false;
+  elements.filterSearch.value = '';
+  elements.filterClub.value = 'all';
+  elements.filterDiscipline.value = 'all';
+  elements.filterGroup.value = 'all';
+  elements.filterHomeAway.value = 'all';
+  elements.filterFavorites.checked = false;
+  render();
+}
+
+function toggleFavorite(id) {
+  if (state.favorites.has(id)) {
+    state.favorites.delete(id);
+  } else {
+    state.favorites.add(id);
+  }
+  saveFavorites();
+  render();
+}
+
+function selectFirstEventInCalendarMonth() {
+  const year = state.calendarMonth.getFullYear();
+  const month = state.calendarMonth.getMonth();
+  const firstEvent = getFilteredEvents().find(item => {
+    const day = parseDate(item.date);
+    return day.getFullYear() === year && day.getMonth() === month;
+  });
+  state.selectedDate = firstEvent ? firstEvent.date : null;
+}
+
+function icsDateTime(day, time) {
+  return `${day.replaceAll('-', '')}T${time.replace(':', '')}00`;
+}
+
+function buildIcs(items) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Muenchner Sportkalender//DE',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Münchner Sportkalender'
+  ];
+  for (const item of items) {
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${item.id}@muenchner-sportkalender.local`);
+    lines.push(`DTSTAMP:${stamp}`);
+    if (item.time) {
+      lines.push(`DTSTART;TZID=Europe/Berlin:${icsDateTime(item.date, item.time)}`);
+      if (item.endTime) {
+        lines.push(`DTEND;TZID=Europe/Berlin:${icsDateTime(item.date, item.endTime)}`);
+      }
+    } else {
+      lines.push(`DTSTART;VALUE=DATE:${item.date.replaceAll('-', '')}`);
+    }
+    lines.push(`SUMMARY:${escapeIcs(eventTitle(item))}`);
+    lines.push(`LOCATION:${escapeIcs(item.venue)}`);
+    const description = [item.team, item.competition, item.note, `Quelle: ${item.sourceName}`]
+      .filter(Boolean)
+      .join('\n');
+    lines.push(`DESCRIPTION:${escapeIcs(description)}`);
+    lines.push(`URL:${item.sourceUrl}`);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
+}
+
+function exportIcs() {
+  const filteredEvents = getFilteredEvents();
+  if (!filteredEvents.length) {
+    window.alert('Keine Termine für den Export ausgewählt.');
+    return;
+  }
+  const blob = new Blob([buildIcs(filteredEvents)], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'muenchner-sportkalender.ics';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function handleDocumentClick(clickEvent) {
+  if (!(clickEvent.target instanceof Element)) {
+    return;
+  }
+  const favoriteButton = clickEvent.target.closest('[data-favorite]');
+  if (favoriteButton) {
+    clickEvent.preventDefault();
+    toggleFavorite(favoriteButton.dataset.favorite);
+    return;
+  }
+  const resetButton = clickEvent.target.closest('[data-reset]');
+  if (resetButton) {
+    clickEvent.preventDefault();
+    resetFilters();
+  }
+}
+
+function init() {
+  Object.assign(elements, {
+    statEvents: document.getElementById('stat-events'),
+    statNext: document.getElementById('stat-next'),
+    dataStand: document.getElementById('data-stand'),
+    sourceList: document.getElementById('source-list'),
+    filterSearch: document.getElementById('filter-search'),
+    filterClub: document.getElementById('filter-club'),
+    filterDiscipline: document.getElementById('filter-discipline'),
+    filterGroup: document.getElementById('filter-group'),
+    filterHomeAway: document.getElementById('filter-home-away'),
+    filterFavorites: document.getElementById('filter-favorites'),
+    resetFilters: document.getElementById('reset-filters'),
+    resultCount: document.getElementById('result-count'),
+    viewList: document.getElementById('view-list'),
+    viewCalendar: document.getElementById('view-calendar'),
+    eventList: document.getElementById('event-list'),
+    calendarView: document.getElementById('calendar-view'),
+    calendarTitle: document.getElementById('calendar-title'),
+    calendarGrid: document.getElementById('calendar-grid'),
+    calendarDayEvents: document.getElementById('calendar-day-events'),
+    calendarPrev: document.getElementById('calendar-prev'),
+    calendarNext: document.getElementById('calendar-next'),
+    exportIcs: document.getElementById('export-ics')
+  });
+  if (!elements.eventList || !elements.calendarGrid) {
+    return;
+  }
+  renderStats();
+  renderSources();
+  elements.filterSearch.addEventListener('input', inputEvent => {
+    state.search = inputEvent.target.value;
+    render();
+  });
+  elements.filterClub.addEventListener('change', changeEvent => {
+    state.club = changeEvent.target.value;
+    render();
+  });
+  elements.filterDiscipline.addEventListener('change', changeEvent => {
+    state.discipline = changeEvent.target.value;
+    render();
+  });
+  elements.filterGroup.addEventListener('change', changeEvent => {
+    state.group = changeEvent.target.value;
+    render();
+  });
+  elements.filterHomeAway.addEventListener('change', changeEvent => {
+    state.homeAway = changeEvent.target.value;
+    render();
+  });
+  elements.filterFavorites.addEventListener('change', changeEvent => {
+    state.favoritesOnly = changeEvent.target.checked;
+    render();
+  });
+  elements.resetFilters.addEventListener('click', resetFilters);
+  elements.viewList.addEventListener('click', () => {
+    state.view = 'list';
+    render();
+  });
+  elements.viewCalendar.addEventListener('click', () => {
+    state.view = 'calendar';
+    selectFirstEventInCalendarMonth();
+    render();
+  });
+  elements.calendarPrev.addEventListener('click', () => {
+    state.calendarMonth = addMonths(state.calendarMonth, -1);
+    selectFirstEventInCalendarMonth();
+    render();
+  });
+  elements.calendarNext.addEventListener('click', () => {
+    state.calendarMonth = addMonths(state.calendarMonth, 1);
+    selectFirstEventInCalendarMonth();
+    render();
+  });
+  elements.calendarGrid.addEventListener('click', clickEvent => {
+    const dayButton = clickEvent.target.closest('[data-date]');
+    if (!dayButton) {
+      return;
+    }
+    const selectedDay = parseDate(dayButton.dataset.date);
+    if (selectedDay.getFullYear() !== state.calendarMonth.getFullYear()
+      || selectedDay.getMonth() !== state.calendarMonth.getMonth()) {
+      state.calendarMonth = startOfMonth(selectedDay);
+    }
+    state.selectedDate = dayButton.dataset.date;
+    render();
+  });
+  elements.exportIcs.addEventListener('click', exportIcs);
+  document.addEventListener('click', handleDocumentClick);
+  render();
+}
+
+if (typeof document !== 'undefined') {
+  init();
+}
+
+    </script>
+  </body>
+</html>
