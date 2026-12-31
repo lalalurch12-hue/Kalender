@@ -982,6 +982,12 @@ details.event-note p {
   margin: 0.35rem 0 0;
 }
 
+.site-footer .credit {
+  margin-top: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+}
+
 .site-footer > p {
   max-width: 42ch;
   text-align: right;
