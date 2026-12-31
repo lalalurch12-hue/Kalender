@@ -149,11 +149,6 @@ function getFilteredEvents() {
 }
 
 function renderStats() {
-  elements.statEvents.textContent = String(events.length);
-  const nextEvent = getUpcomingEvents()[0];
-  elements.statNext.textContent = nextEvent
-    ? `${formatDate(nextEvent.date)} · ${clubNames[nextEvent.club]}`
-    : 'Keine kommenden Termine';
   elements.dataStand.textContent = meta.dataStand
     ? `Datenstand: ${formatDate(meta.dataStand)} · ${events.length} Termine`
     : `${events.length} Termine`;
@@ -173,41 +168,25 @@ function renderSources() {
 function renderEventCards(items) {
   return items.map(item => {
     const favorite = state.favorites.has(item.id);
-    const timeLabel = item.time
-      ? `${item.time}${item.endTime ? ` – ${item.endTime}` : ''} Uhr`
-      : 'Uhrzeit siehe Notiz';
+    const timeLabel = item.time ? `${item.time}${item.endTime ? `–${item.endTime}` : ''}` : '—';
+    const sportClass = item.sport === 'Floorball' ? 'sport-floorball' : 'sport-hockey';
     const note = item.note
-      ? item.homeAway === 'unbekannt'
-        ? `<details class="event-note"><summary>Details aus dem Spielplan</summary><p>${escapeHtml(item.note)}</p></details>`
-        : `<p class="event-note">${escapeHtml(item.note)}</p>`
+      ? `<details class="event-note"><summary>Details aus dem Spielplan</summary><p>${escapeHtml(item.note)}</p></details>`
       : '';
-    const typeBadge = item.eventType === 'turnier' ? '<span class="badge badge-outline">Turnier</span>' : '';
     return `
-      <article class="event-card" data-club="${escapeHtml(item.club)}" data-event-id="${escapeHtml(item.id)}">
-        <div class="event-date-badge" aria-hidden="true">
-          <strong>${parseDate(item.date).getDate()}</strong>
-          <span>${formatDate(item.date, { month: 'short' }).replace('.', '')}</span>
-        </div>
-        <div class="event-main">
-          <div class="event-badges">
-            <span class="badge badge-${escapeHtml(item.club)}">${escapeHtml(clubNames[item.club])}</span>
-            <span class="badge badge-outline">${escapeHtml(item.discipline)}</span>
-            ${typeBadge}
-          </div>
-          <h3>${escapeHtml(eventTitle(item))}</h3>
-          <p class="event-team">${escapeHtml(item.team)} · ${escapeHtml(groupNames[item.group])} · ${escapeHtml(item.competition)}</p>
-          <div class="event-meta">
-            <span>${escapeHtml(timeLabel)}</span>
-            <span>${escapeHtml(item.venue)}</span>
-            <span class="home-away">${escapeHtml(homeAwayNames[item.homeAway])}</span>
-          </div>
-          ${note}
-          <div class="event-actions">
-            <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Originalquelle <span aria-hidden="true">↗</span></a>
+      <article class="game-item" data-club="${escapeHtml(item.club)}" data-event-id="${escapeHtml(item.id)}">
+        <div class="game-link">
+          <span class="game-time">${escapeHtml(timeLabel)}</span>
+          <span class="game-sport ${sportClass}">${escapeHtml(item.discipline)}</span>
+          <div class="game-teams">${escapeHtml(eventTitle(item))}</div>
+          <div class="game-meta">${escapeHtml(clubNames[item.club])} · ${escapeHtml(item.team)} · ${escapeHtml(item.competition)} · ${escapeHtml(item.venue)} · ${escapeHtml(homeAwayNames[item.homeAway])}</div>
+          <div class="game-actions">
+            <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Quelle ↗</a>
             <button class="favorite-button" type="button" data-favorite="${escapeHtml(item.id)}" aria-pressed="${favorite}">
               ${favorite ? '★ Favorit' : '☆ Favorit'}
             </button>
           </div>
+          ${note}
         </div>
       </article>
     `;
@@ -219,7 +198,7 @@ function renderEmptyState() {
     <div class="empty-state">
       <h3>Keine Termine gefunden</h3>
       <p>Für die aktuelle Auswahl gibt es keine Einträge. Passe die Filter an oder setze sie zurück.</p>
-      <button class="button button-primary" type="button" data-reset>Filter zurücksetzen</button>
+      <button class="btn btn-ghost" type="button" data-reset>Filter zurücksetzen</button>
     </div>
   `;
 }
@@ -237,12 +216,11 @@ function renderEventList(items) {
     groups.get(item.date).push(item);
   }
   elements.eventList.innerHTML = [...groups.entries()].map(([day, dayEvents]) => `
-    <section class="date-group">
-      <div class="date-heading">
+    <section class="day-group">
+      <h2 class="day-heading">
         <time datetime="${escapeHtml(day)}">${escapeHtml(formatDate(day, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }))}</time>
-        <span>${dayEvents.length} ${dayEvents.length === 1 ? 'Termin' : 'Termine'}</span>
-      </div>
-      <div class="event-cards">${renderEventCards(dayEvents)}</div>
+      </h2>
+      <div class="game-list">${renderEventCards(dayEvents)}</div>
     </section>
   `).join('');
 }
@@ -257,7 +235,7 @@ function renderCalendarDayEvents(eventsByDate) {
   elements.calendarDayEvents.innerHTML = `
     <h4>${escapeHtml(title)}</h4>
     ${dayEvents.length
-      ? `<div class="event-cards">${renderEventCards(dayEvents)}</div>`
+      ? `<div class="game-list">${renderEventCards(dayEvents)}</div>`
       : '<div class="empty-state"><h3>Keine Termine an diesem Tag</h3><p>Für diesen Tag sind keine Einträge nach den aktuellen Filtern vorhanden.</p></div>'}
   `;
 }
