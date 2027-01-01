@@ -2,7 +2,8 @@
 const DATA=window.SPORT_DATA||{meta:{},events:[]};
 const events=DATA.events||[];
 const $=s=>document.querySelector(s);
-const state={search:'',club:'all',team:'all',sport:'all',favoritesOnly:false,favorites:new Set(JSON.parse(localStorage.getItem('msk-favs')||'[]'))};
+const readFavorites=()=>{try{return new Set(JSON.parse(localStorage.getItem('msk-favs')||'[]'))}catch{return new Set()}};
+const state={search:'',club:'all',team:'all',sport:'all',favoritesOnly:false,favorites:readFavorites()};
 const fmtDate=(d,opts={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new Intl.DateTimeFormat('de-DE',opts).format(new Date(d+'T12:00:00'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clubName=e=>e.club==='asv'?'ASV München':'FBC München';
@@ -33,9 +34,10 @@ function render(){
  const months=new Map();list.forEach(e=>{const key=e.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(e)});
  $('#fixture-list').innerHTML=[...months].map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<section class="month-group"><div class="month-label"><strong>'+d.toLocaleDateString('de-DE',{month:'long'})+'</strong><span>'+y+' · '+items.length+' Spiele</span></div><div>'+items.map(fixture).join('')+'</div></section>'}).join('');
 }
+function venueKnown(name){return Boolean(name)&&!/(nicht angegeben|noch unbekannt|adresse fehlt|unbekannt|^$)/i.test(name)}
 function renderVenues(){
  const groups=new Map();events.forEach(e=>{const key=e.venue||'Spielort nicht angegeben';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)});
- $('#venue-list').innerHTML=[...groups].map(([name,items],i)=>{const unknown=/nicht angegeben|^$/i.test(name);const query=encodeURIComponent(name+' '+(items[0].club==='asv'?'München':'Deutschland'));return '<article class="venue"><div class="venue-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="venue-name">'+esc(name)+'</div><div class="venue-address">'+(unknown?'Adresse fehlt in der Quelle':esc(items[0].homeAway==='auswaerts'?'Auswärtsspielort':'Spielort laut Spielplan'))+'</div></div><div class="venue-games">'+items.length+' Begegnung'+(items.length===1?'':'en')+'<br>'+items.map(e=>esc(fmtDate(e.date,{day:'2-digit',month:'short'})+' · '+e.team)).join('<br>')+'</div>'+(unknown?'<span class="venue-link">Keine Kartenangabe</span>':'<a class="venue-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query='+query+'">Karte öffnen ↗</a>')+'</article>'}).join('');
+ $('#venue-list').innerHTML=[...groups].map(([name,items],i)=>{const unknown=!venueKnown(name);const query=encodeURIComponent(name+' '+(items[0].club==='asv'?'München':'Deutschland'));return '<article class="venue"><div class="venue-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="venue-name">'+esc(name)+'</div><div class="venue-address">'+(unknown?'Adresse fehlt in der Quelle':esc(items[0].homeAway==='auswaerts'?'Auswärtsspielort':'Spielort laut Spielplan'))+'</div></div><div class="venue-games">'+items.length+' Begegnung'+(items.length===1?'':'en')+'<br>'+items.map(e=>esc(fmtDate(e.date,{day:'2-digit',month:'short'})+' · '+e.team)).join('<br>')+'</div>'+(unknown?'<span class="venue-link">Keine Kartenangabe</span>':'<a class="venue-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query='+query+'">Karte öffnen ↗</a>')+'</article>'}).join('');
 }
 function renderSources(){
  $('#source-list').innerHTML=(DATA.meta.quellen||[]).map(s=>'<li><a target="_blank" rel="noopener" href="'+esc(s.url)+'">'+esc(s.name)+' ↗</a></li>').join('');
@@ -46,7 +48,7 @@ function openDetail(id){
  const d=$('#match-dialog');
  $('#dialog-content').innerHTML='<div class="detail-kicker">'+esc(clubName(e))+' / '+esc(e.discipline)+' / '+esc(e.team)+'</div><div class="detail-date">'+esc(fmtDate(e.date))+' · '+esc(time(e))+'</div><h2 class="detail-teams">'+esc(e.homeTeam||e.team)+'<br><em>gegen</em><br>'+esc(e.awayTeam||e.competition)+'</h2><div class="detail-grid">'+
  [['Wettbewerb',e.competition],['Mannschaft',e.team],['Spielort',e.venue],['Ansetzung',e.homeAway==='heim'?'Heimspiel':e.homeAway==='auswaerts'?'Auswärtsspiel':'Turnier / Spieltag'],['Verein',clubName(e)],['Sport',e.discipline]].map(([k,v])=>'<div class="detail-cell"><small>'+k+'</small><strong>'+esc(v||'Keine Angabe')+'</strong></div>').join('')+'</div>'+
- (e.note?'<p>'+esc(e.note)+'</p>':'')+'<div class="detail-actions"><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Original-Spielplan ↗</a><a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(e.venue)+'" target="_blank" rel="noopener">Spielort auf Karte ↗</a><button type="button" id="detail-ics">Termin als ICS laden ↓</button></div>';
+ (e.note?'<p>'+esc(e.note)+'</p>':'')+'<div class="detail-actions"><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Original-Spielplan ↗</a>'+(venueKnown(e.venue)?'<a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(e.venue)+'" target="_blank" rel="noopener">Spielort auf Karte ↗</a>':'')+'<button type="button" id="detail-ics">Termin als ICS laden ↓</button></div>';
  d.showModal();
  $('#detail-ics').addEventListener('click',()=>downloadIcs([e],e.id+'.ics'));
 }
@@ -58,7 +60,7 @@ function buildIcs(items){
  lines.push('END:VCALENDAR');return lines.join('\r\n')+'\r\n';
 }
 function downloadIcs(items,name='muenchner-sportkalender.ics'){const blob=new Blob([buildIcs(items)],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function toggleFav(id){if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);localStorage.setItem('msk-favs',JSON.stringify([...state.favorites]));render()}
+function toggleFav(id){if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);try{localStorage.setItem('msk-favs',JSON.stringify([...state.favorites]))}catch{}render()}
 document.addEventListener('click',e=>{
  const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
  const row=e.target.closest('[data-open]');if(row&&!e.target.closest('button'))openDetail(row.dataset.open);
