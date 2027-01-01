@@ -14,7 +14,7 @@
   <a class="skip" href="#main">Zum Spielplan</a>
 
   <header class="masthead" aria-label="Seitennavigation">
-    <a class="wordmark" href="#termine" aria-label="Münchner Sportkalender">❀</a>
+    <a class="wordmark" href="#termine" aria-label="Münchner Sportkalender">msk<span>/</span></a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <a href="#termine" data-nav="termine" class="active">Spiele</a>
       <a href="#karte" data-nav="karte">Orte</a>
@@ -56,44 +56,32 @@
         <p class="data-note">Spielansetzungen können sich ändern. Originalquellen vor der Anreise prüfen.</p>
       </section>
 
-      <aside class="side-panel" aria-label="Zum Kalender">
-        <div class="side-panel-top">
-          <span>MÜNCHNER<br>SPORTKALENDER</span>
-          <span>DE / MUC</span>
-        </div>
-
-        <div class="side-intro">
-          <p>Ein gemeinsamer Überblick über die ersten Damen- und Herrenmannschaften von ASV München und FBC München.</p>
-          <div class="side-disciplines">
-            <span>Hockey</span>
-            <span>Floorball</span>
-          </div>
-        </div>
-
+      <aside class="side-panel" aria-label="Kalenderübersicht">
         <div class="next-panel">
-          <div class="panel-label"><span>ALS NÄCHSTES</span><span>LIVE INDEX</span></div>
+          <div class="panel-label"><span>Die nächsten Spiele</span></div>
           <div id="next-match" class="next-match">
             <span class="next-placeholder">Termine werden geladen …</span>
           </div>
           <div class="event-total">
             <strong id="event-count">—</strong>
-            <span>Begegnungen im Kalender</span>
+            <span>Spiele im Kalender</span>
           </div>
         </div>
 
         <div class="team-register">
-          <div class="panel-label"><span>MANNSCHAFTEN</span><span>04</span></div>
-          <div class="team-entry"><span class="team-symbol asv-symbol"></span><span>ASV München</span><small>1. Damen / 1. Herren</small></div>
-          <div class="team-entry"><span class="team-symbol fbc-symbol"></span><span>FBC München</span><small>Damen / Herren I</small></div>
+          <div class="panel-label"><span>Im Kalender</span></div>
+          <div class="team-entry">
+            <span class="team-symbol asv-symbol"></span>
+            <span class="team-name">ASV München</span>
+            <small>1. Damen / 1. Herren · Hockey</small>
+          </div>
+          <div class="team-entry">
+            <span class="team-symbol fbc-symbol"></span>
+            <span class="team-name">FBC München</span>
+            <small>Damen / Herren I · Floorball</small>
+          </div>
         </div>
-
-        <a class="side-subscribe" href="#abo">Kalender abonnieren <span>↗</span></a>
-        <div class="side-foot">
-          <span>Unabhängiges Projekt</span>
-          <span>Stand: <span id="side-data-date">01.01.2027</span></span>
-        </div>
-      </aside>
-    </div>
+      </aside>   </div>
 
     <section class="section-block places-section" id="karte" aria-labelledby="places-title">
       <div class="section-head secondary-head">
