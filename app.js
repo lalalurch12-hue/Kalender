@@ -21,8 +21,7 @@ const filtered=()=>events.filter(e=>{
 function fixture(e){
  const fav=state.favorites.has(e.id);
  const date=new Date(e.date+'T12:00:00');
- const clubClass=e.club==='asv'?'fixture-asv':'fixture-fbc';
- return '<article class="fixture '+clubClass+'">'+
+ return '<article class="fixture">'+
  '<a class="fixture-open" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+'">'+
  '<span class="fixture-date">'+date.getDate()+'<small>'+date.toLocaleDateString('de-DE',{weekday:'short'})+'</small></span>'+
  '<span class="fixture-match"><span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</span>'+
@@ -37,14 +36,13 @@ function renderNextMatch(){
  const host=$('#next-match');
  if(!upcoming.length){host.innerHTML='<span class="next-placeholder">Keine weiteren Begegnungen angesetzt.</span>';return;}
  const nextDate=upcoming[0].date;
- const items=upcoming.filter(e=>e.date===nextDate);
+ const items=upcoming.filter(e=>e.date===nextDate).slice(0,2);
  const date=new Date(nextDate+'T12:00:00');
  const day=date.toLocaleDateString('de-DE',{day:'2-digit'});
  const month=date.toLocaleDateString('de-DE',{month:'short'}).replace('.','');
  host.innerHTML='<div class="next-match-list">'+items.map(e=>{
   const venue=e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier';
-  const clubClass=e.club==='asv'?'next-match-asv':'next-match-fbc';
-  return '<a class="next-match-link '+clubClass+'" data-open="'+esc(e.id)+'" href="#termine">'+
+  return '<a class="next-match-link" data-open="'+esc(e.id)+'" href="#termine">'+
    '<span class="next-date"><strong>'+day+'</strong>'+esc(month)+'</span>'+
    '<span class="next-match-info"><span class="next-opponents">'+esc(e.homeTeam||e.team)+' <span class="versus">–</span> '+esc(e.awayTeam||e.competition)+'</span>'+
    '<span class="next-meta">'+esc(e.time||'Zeit offen')+' · '+esc(e.team)+' · '+venue+'</span></span></a>';
