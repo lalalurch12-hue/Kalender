@@ -49,7 +49,11 @@ function renderNextMatch(){
  }).join('')+'</div>';
 }
 function render(){
- const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
+ const list=filtered();
+ $('#result-count').textContent=list.length+' / '+events.length+' Spiele';
+ $('#event-count').textContent=String(events.length).padStart(2,'0');
+ const hasFilters=Boolean(state.search||state.club!=='all'||state.team!=='all'||state.sport!=='all'||state.favoritesOnly);
+ $('#clear-filters').disabled=!hasFilters;
  if(!list.length){$('#month-index').innerHTML='';$('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';return;}
  const months=new Map();list.forEach(e=>{const key=e.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(e)});
  const monthEntries=[...months];
@@ -96,15 +100,37 @@ const feed=new URL('calendar.ics',location.href).href;$('#feed-url').textContent
 $('#copy-feed').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(feed);$('#copy-feed').textContent='Kopiert ✓'}catch{$('#copy-feed').textContent='Kopieren nicht möglich'}});
 const dataDate=DATA.meta.dataStand?fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 $('#data-stand').textContent='Datenstand: '+dataDate;
-document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+const navLinks=[...document.querySelectorAll('.main-nav a')];
+function setActiveNav(id){
+ navLinks.forEach(link=>{
+  const active=link.getAttribute('href')==='#'+id;
+  link.classList.toggle('active',active);
+  if(active)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ });
+}
+navLinks.forEach(link=>link.addEventListener('click',()=>setActiveNav(link.getAttribute('href').slice(1))));
+if('IntersectionObserver' in window){
+ const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+ const navObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting)
+   .sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(visible)setActiveNav(visible.target.id);
+ },{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});
+ sections.forEach(section=>navObserver.observe(section));
+}
 
 const themeButton=$('#theme-toggle');
 const savedTheme=(()=>{try{return localStorage.getItem('msk-theme')}catch{return null}})();
-if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
+function applyTheme(theme){
+ if(theme==='dark')document.documentElement.dataset.theme='dark';
+ else delete document.documentElement.dataset.theme;
+ if(themeButton)themeButton.setAttribute('aria-pressed',String(theme==='dark'));
+}
+applyTheme(savedTheme==='dark'?'dark':'light');
 if(themeButton)themeButton.addEventListener('click',()=>{
  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
- if(next==='dark')document.documentElement.dataset.theme='dark';
- else delete document.documentElement.dataset.theme;
+ applyTheme(next);
  try{localStorage.setItem('msk-theme',next)}catch{}
 });
 const sideDate=$('#side-data-date');
