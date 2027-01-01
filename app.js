@@ -21,7 +21,7 @@ const filtered=()=>events.filter(e=>{
 function fixture(e){
  const fav=state.favorites.has(e.id);
  const date=new Date(e.date+'T12:00:00');
- return '<article class="fixture">'+
+ return '<article class="fixture match-'+esc(e.club)+'">'+
  '<a class="fixture-open" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+'">'+
  '<span class="fixture-date">'+date.getDate()+'<small>'+date.toLocaleDateString('de-DE',{weekday:'short'})+'</small></span>'+
  '<span class="fixture-match"><span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</span>'+
