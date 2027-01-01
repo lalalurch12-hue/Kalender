@@ -50,9 +50,11 @@ function renderNextMatch(){
 }
 function render(){
  const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
- if(!list.length){$('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';return;}
+ if(!list.length){$('#month-index').innerHTML='';$('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';return;}
  const months=new Map();list.forEach(e=>{const key=e.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(e)});
- $('#fixture-list').innerHTML=[...months].map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<section class="month-group"><div class="month-label"><strong>'+d.toLocaleDateString('de-DE',{month:'long'})+'</strong><span>'+y+' · '+items.length+' Spiele</span></div><div>'+items.map(fixture).join('')+'</div></section>'}).join('');
+ const monthEntries=[...months];
+ $('#month-index').innerHTML=monthEntries.map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<a href="#month-'+key+'">'+d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' <small>'+items.length+'</small></a>'}).join('');
+ $('#fixture-list').innerHTML=monthEntries.map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<section class="month-group" id="month-'+key+'"><div class="month-label"><strong>'+d.toLocaleDateString('de-DE',{month:'long'})+'</strong><span>'+y+' · '+items.length+' Spiele</span></div><div>'+items.map(fixture).join('')+'</div></section>'}).join('');
 }
 function venueKnown(name){return Boolean(name)&&!/(nicht angegeben|noch unbekannt|adresse fehlt|unbekannt|^$)/i.test(name)}
 function renderVenues(){
