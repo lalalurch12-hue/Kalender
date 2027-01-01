@@ -48,7 +48,9 @@
 
   const renderPosters = () => {
     if (!postersHost) return;
-    const pool = activeFilter === 'all' ? upcoming.slice(1) : upcoming.filter(e => {
+    const pool = upcoming.filter((e,index) => {
+      if (index === 0) return false;
+      if (activeFilter === 'all') return true;
       if (activeFilter === 'Hockey' || activeFilter === 'Floorball') return e.sport === activeFilter;
       return e.club === activeFilter;
     });
