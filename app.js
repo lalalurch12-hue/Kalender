@@ -20,14 +20,19 @@ const filtered=()=>events.filter(e=>{
 }).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function fixture(e){
  const fav=state.favorites.has(e.id);
- const date=new Date(e.date+'T12:00:00');
+ const clubClass=e.club==='asv'?'club-asv':'club-fbc';
+ const place=e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier';
  return '<article class="fixture match-'+esc(e.club)+'">'+
- '<a class="fixture-open" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+'">'+
- '<span class="fixture-date">'+date.getDate()+'<small>'+date.toLocaleDateString('de-DE',{weekday:'short'})+'</small></span>'+
- '<span class="fixture-match"><span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</span>'+
- '<span class="fixture-meta"><span class="'+(e.club==='asv'?'club-asv':'club-fbc')+'">'+clubName(e)+'</span><span>'+esc(e.team)+'</span><span>'+esc(e.discipline)+'</span><span>'+(e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier')+'</span></span></span>'+
- '<span class="fixture-time">'+esc(time(e))+'<small>'+esc(e.competition)+'</small></span></a>'+
- '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="'+(fav?'Aus Merkliste entfernen':'Zur Merkliste hinzufügen')+'" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
+  '<a class="fixture-open" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+'">'+
+   '<span class="fixture-main">'+
+    '<span class="fixture-kicker"><span class="fixture-club '+clubClass+'">'+clubName(e)+'</span><span>'+esc(e.team)+'</span></span>'+
+    '<span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">–</span> '+esc(e.awayTeam||e.competition)+'</span>'+
+    '<span class="fixture-meta"><span>'+esc(e.competition)+'</span><span>'+esc(e.discipline)+'</span><span>'+place+'</span></span>'+
+   '</span>'+
+   '<span class="fixture-time"><strong>'+(e.time?esc(e.time):'—')+'</strong><small>'+(e.time?'Uhr':'Zeit offen')+'</small></span>'+
+  '</a>'+
+  '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="'+(fav?'Aus Merkliste entfernen':'Zur Merkliste hinzufügen')+'" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button>'+
+ '</article>';
 }
 function renderNextMatch(){
  const today=new Date();
@@ -49,12 +54,46 @@ function renderNextMatch(){
  }).join('')+'</div>';
 }
 function render(){
- const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
- if(!list.length){$('#month-index').innerHTML='';$('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';return;}
- const months=new Map();list.forEach(e=>{const key=e.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(e)});
+ const list=filtered();
+ $('#result-count').textContent=list.length+' / '+events.length+' Spiele';
+ $('#event-count').textContent=String(events.length).padStart(2,'0');
+ if(!list.length){
+  $('#month-index').innerHTML='';
+  $('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';
+  return;
+ }
+ const months=new Map();
+ list.forEach(e=>{
+  const key=e.date.slice(0,7);
+  if(!months.has(key))months.set(key,[]);
+  months.get(key).push(e);
+ });
  const monthEntries=[...months];
- $('#month-index').innerHTML=monthEntries.map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<a href="#month-'+key+'">'+d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' <small>'+items.length+'</small></a>'}).join('');
- $('#fixture-list').innerHTML=monthEntries.map(([key,items])=>{const [y,m]=key.split('-');const d=new Date(Number(y),Number(m)-1,1);return '<section class="month-group" id="month-'+key+'"><div class="month-label"><strong>'+d.toLocaleDateString('de-DE',{month:'long'})+'</strong><span>'+y+' · '+items.length+' Spiele</span></div><div>'+items.map(fixture).join('')+'</div></section>'}).join('');
+ $('#month-index').innerHTML=monthEntries.map(([key,items])=>{
+  const [y,m]=key.split('-');
+  const d=new Date(Number(y),Number(m)-1,1);
+  return '<a href="#month-'+key+'">'+d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' <small>'+items.length+'</small></a>';
+ }).join('');
+ $('#fixture-list').innerHTML=monthEntries.map(([key,items])=>{
+  const [y,m]=key.split('-');
+  const d=new Date(Number(y),Number(m)-1,1);
+  const days=new Map();
+  items.forEach(e=>{
+   if(!days.has(e.date))days.set(e.date,[]);
+   days.get(e.date).push(e);
+  });
+  const dayMarkup=[...days].map(([date,dayItems])=>{
+   const dateObj=new Date(date+'T12:00:00');
+   return '<div class="matchday">'+
+    '<div class="matchday-date"><strong>'+dateObj.getDate()+'</strong><small>'+dateObj.toLocaleDateString('de-DE',{weekday:'short'})+'</small></div>'+
+    '<div class="matchday-events">'+dayItems.map(fixture).join('')+'</div>'+
+   '</div>';
+  }).join('');
+  return '<section class="month-group" id="month-'+key+'">'+
+   '<div class="month-label"><strong>'+d.toLocaleDateString('de-DE',{month:'long'})+'</strong><span>'+y+'</span><small>'+items.length+' '+(items.length===1?'Spiel':'Spiele')+'</small></div>'+
+   '<div class="month-days">'+dayMarkup+'</div>'+
+  '</section>';
+ }).join('');
 }
 function venueKnown(name){return Boolean(name)&&!/(nicht angegeben|noch unbekannt|adresse fehlt|unbekannt|^$)/i.test(name)}
 function renderVenues(){
