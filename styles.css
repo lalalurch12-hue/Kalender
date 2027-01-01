@@ -256,3 +256,22 @@ h1 em{display:block;margin-left:.16em;font:400 italic .79em/.94 var(--serif);let
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+/* Sport-specific graphic grammar: pitch / court / match index */
+.intro-aside{position:relative;overflow:hidden}
+.intro-aside>p,.intro-count,.intro-aside-foot{position:relative;z-index:1}
+.field-scheme{
+  position:absolute;z-index:0;right:13px;top:15px;
+  width:47%;max-width:205px;pointer-events:none;
+  color:var(--paper);opacity:.2;
+}
+.field-scheme svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1}
+.field-scheme .field-dot{fill:currentColor;stroke:none}
+.field-scheme span{
+  display:block;margin-top:5px;text-align:right;
+  font:6px var(--mono);letter-spacing:.08em;color:var(--paper)
+}
+@media(max-width:620px){
+  .field-scheme{right:12px;top:12px;width:40%;opacity:.16}
+  .field-scheme span{font-size:5px}
+}
