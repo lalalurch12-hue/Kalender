@@ -64,7 +64,7 @@ function downloadIcs(items,name='muenchner-sportkalender.ics'){const blob=new Bl
 function toggleFav(id){if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);try{localStorage.setItem('msk-favs',JSON.stringify([...state.favorites]))}catch{}render()}
 document.addEventListener('click',e=>{
  const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
- const row=e.target.closest('[data-open]');if(row&&!e.target.closest('button'))openDetail(row.dataset.open);
+ const row=e.target.closest('[data-open]');if(row&&!e.target.closest('button')){e.preventDefault();openDetail(row.dataset.open)}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-open]')){e.preventDefault();openDetail(e.target.dataset.open)}});
 $('#dialog-close').addEventListener('click',()=>$('#match-dialog').close());
