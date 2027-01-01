@@ -97,4 +97,17 @@ $('#copy-feed').addEventListener('click',async()=>{try{await navigator.clipboard
 const dataDate=DATA.meta.dataStand?fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 $('#data-stand').textContent='DATENSTAND '+dataDate;
 document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+
+const themeButton=$('#theme-toggle');
+const savedTheme=(()=>{try{return localStorage.getItem('msk-theme')}catch{return null}})();
+if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
+if(themeButton)themeButton.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ if(next==='dark')document.documentElement.dataset.theme='dark';
+ else delete document.documentElement.dataset.theme;
+ try{localStorage.setItem('msk-theme',next)}catch{}
+});
+const sideDate=$('#side-data-date');
+if(sideDate&&DATA.meta.dataStand)sideDate.textContent=fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'});
+
 render();renderNextMatch();renderVenues();renderSources();
