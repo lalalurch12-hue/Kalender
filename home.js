@@ -14,7 +14,6 @@
     };
   };
   const eventTitle = e => [e.homeTeam || e.team || clubName(e), e.awayTeam || e.competition].filter(Boolean).join(' – ');
-  const eventMeta = e => [clubName(e),e.team,e.discipline || e.sport,e.competition].filter(Boolean).join(' · ');
   const eventPlace = e => e.homeAway === 'heim' ? 'Heimspiel' : e.homeAway === 'auswaerts' ? 'Auswärts' : 'Turnier / Spieltag';
   const today = new Date();
   const todayKey = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
@@ -23,6 +22,8 @@
   const featureHost = document.getElementById('home-feature');
   const postersHost = document.getElementById('home-posters');
   const countHost = document.getElementById('home-event-count');
+  const filterButtons = [...document.querySelectorAll('[data-home-filter]')];
+  let activeFilter = 'all';
   if (countHost) countHost.textContent = String(events.length).padStart(2,'0');
 
   if (featureHost) {
@@ -45,22 +46,41 @@
     }
   }
 
-  if (postersHost) {
-    const posterEvents = upcoming.slice(1,4);
-    if (!posterEvents.length) {
-      postersHost.innerHTML = '<p class="home-loading">Weitere Spieltage werden ergänzt, sobald sie veröffentlicht sind.</p>';
-    } else {
-      postersHost.innerHTML = posterEvents.map((e,index) => {
-        const d = dateParts(e.date);
-        const title = eventTitle(e);
-        const time = e.time || 'Zeit offen';
-        return '<a class="match-poster poster-' + (index + 1) + '" href="spielplan.html?event=' + encodeURIComponent(e.id) + '" aria-label="Details zur Begegnung: ' + esc(title) + '">' +
-          '<span class="poster-topline"><span>' + esc(String(index + 2).padStart(2,'0')) + ' / ' + esc(clubName(e)) + '</span><span>' + esc(e.sport || '') + '</span></span>' +
-          '<span class="poster-date-block"><strong>' + esc(d.day) + '</strong><span>' + esc(d.shortMonth) + '</span></span>' +
-          '<strong class="poster-opponents">' + esc(e.homeTeam || e.team || clubName(e)) + '<br>– ' + esc(e.awayTeam || e.competition || '') + '</strong>' +
-          '<span class="poster-foot"><span>' + esc(e.team || e.discipline || '') + '<br>' + esc(eventPlace(e)) + '</span><strong>' + esc(time) + ' ↗</strong></span>' +
-        '</a>';
-      }).join('');
+  const renderPosters = () => {
+    if (!postersHost) return;
+    const pool = activeFilter === 'all' ? upcoming.slice(1) : upcoming.filter(e => {
+      if (activeFilter === 'Hockey' || activeFilter === 'Floorball') return e.sport === activeFilter;
+      return e.club === activeFilter;
+    });
+    const shown = pool.slice(0,6);
+    if (!shown.length) {
+      postersHost.innerHTML = '<p class="home-loading">Für diese Auswahl sind derzeit keine kommenden Begegnungen eingetragen.</p>';
+      return;
     }
-  }
+    postersHost.innerHTML = shown.map((e,index) => {
+      const d = dateParts(e.date);
+      const time = e.time || 'Zeit offen';
+      const isHockey = e.sport === 'Hockey';
+      const symbol = isHockey ? 'H' : 'F';
+      const layout = (index % 6) + 1;
+      const title = eventTitle(e);
+      return '<a class="match-poster poster-layout-' + layout + ' poster-club-' + esc(e.club) + '" data-symbol="' + symbol + '" href="spielplan.html?event=' + encodeURIComponent(e.id) + '" aria-label="Details zur Begegnung: ' + esc(title) + '">' +
+        '<span class="poster-topline"><span>' + esc(clubName(e)) + ' / ' + esc(e.team || '') + '</span><span>' + esc(e.sport || '') + '</span></span>' +
+        '<span class="poster-date-block"><strong>' + esc(d.day) + '</strong><span>' + esc(d.shortMonth) + '</span></span>' +
+        '<strong class="poster-opponents">' + esc(e.homeTeam || e.team || clubName(e)) + '<br><span>–</span> ' + esc(e.awayTeam || e.competition || '') + '</strong>' +
+        '<span class="poster-foot"><span>' + esc(e.competition || e.discipline || '') + '<br>' + esc(eventPlace(e)) + '</span><strong>' + esc(time) + ' ↗</strong></span>' +
+      '</a>';
+    }).join('');
+  };
+
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    activeFilter = button.dataset.homeFilter;
+    filterButtons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('is-active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    renderPosters();
+  }));
+  renderPosters();
 })();
