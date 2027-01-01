@@ -55,3 +55,17 @@ h1{font:700 clamp(82px,15vw,218px)/.72 var(--sans);letter-spacing:-.105em;margin
 .section-deck{font-size:12px}.venue{grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:14px 0}.venue-index{font-size:19px}.venue-name{font-size:15px}.venue-address{font-size:8px}.venue-games{grid-column:2/-1;grid-row:2}.venue-link{grid-column:3;grid-row:1;font-size:8px}
 .subscribe-section .section-head h2{font-size:53px}.subscribe-grid,.info-grid{grid-template-columns:1fr;gap:30px}.subscribe-copy p{font-size:18px}.feed-actions{gap:15px;flex-wrap:wrap}.info-grid{margin-top:17px}.info-lead{font-size:30px}.footer{padding:15px 5vw;flex-direction:column;gap:6px}.detail-teams{font-size:40px}.detail-grid{grid-template-columns:1fr 1fr;gap:13px}.detail-date{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Project-index composition */
+.project-index{display:grid;grid-template-columns:repeat(3,1fr);margin:0 3.2vw;border-bottom:1px solid var(--ink)}
+.project-index a{display:grid;grid-template-columns:32px 1fr 18px;gap:12px;align-items:center;padding:17px 10px 17px 0;text-decoration:none;border-right:1px solid var(--line);transition:color .18s ease,background .18s ease}
+.project-index a+ a{padding-left:17px}.project-index a:last-child{border-right:0}
+.project-index a span{font:9px var(--mono);color:var(--accent)}
+.project-index a strong{font:700 14px var(--sans);letter-spacing:-.045em;text-transform:uppercase}
+.project-index a i{font:italic 17px var(--serif);font-style:normal;text-align:right}
+.project-index a:hover{color:var(--accent)}
+.project-note{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start;padding:28px 13.7vw 34px;border-bottom:1px solid var(--ink)}
+.project-note .eyebrow{font-size:8px}.project-note p{font:italic 21px/1.05 var(--serif);letter-spacing:-.035em;margin:0;max-width:380px}
+.footer{align-items:center}.footer>a{font:700 10px var(--sans);letter-spacing:-.03em}.footer>a:first-letter{color:var(--accent)}
+@media(max-width:850px){.project-index{margin:0 5vw}.project-note{padding-left:8vw;padding-right:8vw;gap:5vw}}
+@media(max-width:560px){.project-index{margin:0 5vw}.project-index a{grid-template-columns:22px 1fr 13px;gap:7px;padding:13px 5px 13px 0}.project-index a+ a{padding-left:9px}.project-index a strong{font-size:10px}.project-index a span{font-size:8px}.project-index a i{font-size:14px}.project-note{grid-template-columns:1fr;gap:11px;padding:22px 8vw 25px}.project-note p{font-size:19px}}
