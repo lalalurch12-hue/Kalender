@@ -62,8 +62,33 @@ function render(){
 }
 function venueKnown(name){return Boolean(name)&&!/(nicht angegeben|noch unbekannt|adresse fehlt|unbekannt|^$)/i.test(name)}
 function renderVenues(){
- const groups=new Map();events.forEach(e=>{const key=e.venue||'Spielort nicht angegeben';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)});
- $('#venue-list').innerHTML=[...groups].map(([name,items],i)=>{const unknown=!venueKnown(name);const query=encodeURIComponent(name+' '+(items[0].club==='asv'?'München':'Deutschland'));return '<article class="venue"><div class="venue-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="venue-name">'+esc(name)+'</div><div class="venue-address">'+(unknown?'Adresse fehlt in der Quelle':esc(items[0].homeAway==='auswaerts'?'Auswärtsspielort':'Spielort laut Spielplan'))+'</div></div><div class="venue-games">'+items.length+' Begegnung'+(items.length===1?'':'en')+'<br>'+items.map(e=>esc(fmtDate(e.date,{day:'2-digit',month:'short'})+' · '+e.team)).join('<br>')+'</div>'+(unknown?'<span class="venue-link">Keine Kartenangabe</span>':'<a class="venue-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query='+query+'">Karte öffnen ↗</a>')+'</article>'}).join('');
+ const groups=new Map();
+ events.forEach(e=>{
+  const key=e.venue||'Spielort nicht angegeben';
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(e);
+ });
+ const entries=[...groups].sort((a,b)=>a[0].localeCompare(b[0],'de'));
+ $('#venue-list').innerHTML=entries.map(([name,items])=>{
+  const unknown=!venueKnown(name);
+  const parts=name.split(',').map(part=>part.trim()).filter(Boolean);
+  const title=unknown?name:(parts.shift()||name);
+  const address=unknown?'Keine Ortsangabe in der Quelle':(parts.join(', ')||'Adresse nicht separat angegeben');
+  const kinds=new Set(items.map(e=>e.homeAway));
+  const usage=kinds.size>1?'Verschiedene Spielansetzungen':kinds.has('heim')?'Heimspielort':kinds.has('turnier')?'Turnierort':'Auswärtsspielort';
+  const appearances=items.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+  const dateLinks=appearances.map(e=>{
+   const date=fmtDate(e.date,{day:'2-digit',month:'short'});
+   const label=date+' · '+e.team;
+   return '<a class="venue-date" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+' am '+esc(fmtDate(e.date))+'"><time datetime="'+esc(e.date)+'">'+esc(date)+'</time><span>'+esc(e.team)+'</span></a>';
+  }).join('');
+  const map=unknown?'':'<a class="venue-link" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/search?query='+encodeURIComponent(name)+'">Karte ↗</a>';
+  return '<article class="venue">'+
+   '<div class="venue-main"><div class="venue-copy"><div class="venue-name">'+esc(title)+'</div><div class="venue-address">'+esc(address)+'</div></div></div>'+
+   '<div class="venue-schedule"><div class="venue-count">'+items.length+' '+(items.length===1?'Termin':'Termine')+' <span>· '+usage+'</span></div><div class="venue-appearances">'+dateLinks+'</div></div>'+
+   map+
+  '</article>';
+ }).join('');
 }
 function renderSources(){
  $('#source-list').innerHTML=(DATA.meta.quellen||[]).map(s=>'<li><a target="_blank" rel="noopener" href="'+esc(s.url)+'">'+esc(s.name)+' ↗</a></li>').join('');
@@ -72,9 +97,24 @@ function renderSources(){
 function openDetail(id){
  const e=events.find(x=>x.id===id);if(!e)return;
  const d=$('#match-dialog');
- $('#dialog-content').innerHTML='<div class="detail-kicker">'+esc(clubName(e))+' / '+esc(e.discipline)+' / '+esc(e.team)+'</div><div class="detail-date">'+esc(fmtDate(e.date))+' · '+esc(time(e))+'</div><h2 id="dialog-title" class="detail-teams">'+esc(e.homeTeam||e.team)+'<br><em>gegen</em><br>'+esc(e.awayTeam||e.competition)+'</h2><div class="detail-grid">'+
- [['Wettbewerb',e.competition],['Mannschaft',e.team],['Spielort',e.venue],['Ansetzung',e.homeAway==='heim'?'Heimspiel':e.homeAway==='auswaerts'?'Auswärtsspiel':'Turnier / Spieltag'],['Verein',clubName(e)],['Sport',e.discipline]].map(([k,v])=>'<div class="detail-cell"><small>'+k+'</small><strong>'+esc(v||'Keine Angabe')+'</strong></div>').join('')+'</div>'+
- (e.note?'<p>'+esc(e.note)+'</p>':'')+'<div class="detail-actions"><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Original-Spielplan ↗</a>'+(venueKnown(e.venue)?'<a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(e.venue)+'" target="_blank" rel="noopener">Spielort auf Karte ↗</a>':'')+'<button type="button" id="detail-ics">Termin als ICS laden ↓</button></div>';
+ const dateTime=e.time?'<time datetime="'+esc(e.date+'T'+e.time+':00')+'">'+esc(e.time)+' Uhr</time>':'<span>Zeit noch offen</span>';
+ const direction=e.homeAway==='heim'?'Heimspiel':e.homeAway==='auswaerts'?'Auswärtsspiel':'Turnier / Spieltag';
+ const home=e.homeTeam||e.team;
+ const away=e.awayTeam||e.competition;
+ const map=venueKnown(e.venue)?'<a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(e.venue)+'" target="_blank" rel="noopener noreferrer">Spielort auf Karte ↗</a>':'';
+ $('#dialog-content').innerHTML=
+  '<div class="detail-kicker"><span class="'+(e.club==='asv'?'club-asv':'club-fbc')+'">'+esc(clubName(e))+'</span><span>'+esc(e.discipline)+'</span><span>'+esc(e.team)+'</span></div>'+
+  '<div class="detail-date"><time datetime="'+esc(e.date)+'">'+esc(fmtDate(e.date))+'</time><span class="detail-date-time">'+dateTime+'</span><span class="detail-direction">'+direction+'</span></div>'+
+  '<h2 id="dialog-title" class="detail-teams"><span class="detail-side"><small>Heim</small><strong>'+esc(home)+'</strong></span><em>gegen</em><span class="detail-side"><small>Auswärts</small><strong>'+esc(away)+'</strong></span></h2>'+
+  '<div class="detail-grid">'+
+   [['Wettbewerb',e.competition],['Mannschaft',e.team],['Spielort',e.venue||'Keine Ortsangabe in der Quelle']].map(([k,v])=>'<div class="detail-cell"><small>'+k+'</small><strong>'+esc(v||'Keine Angabe')+'</strong></div>').join('')+
+  '</div>'+
+  (e.note?'<p class="detail-note">'+esc(e.note)+'</p>':'')+
+  '<div class="detail-actions">'+
+   '<a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Quelle: '+esc(e.sourceName||'Original-Spielplan')+' ↗</a>'+
+   map+
+   '<button type="button" id="detail-ics">Termin als ICS laden ↓</button>'+
+  '</div>';
  d.showModal();
  $('#detail-ics').addEventListener('click',()=>downloadIcs([e],e.id+'.ics'));
 }
