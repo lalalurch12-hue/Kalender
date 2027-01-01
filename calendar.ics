@@ -1,0 +1,251 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Muenchner Sportkalender//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Münchner Sportkalender
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:asv-herren-2027-01-09-frankfurt@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270109T140000
+SUMMARY:SC Frankfurt 1880 – ASV München
+LOCATION:Franz-Böhm-Schule\, Eichendorffstraße 67-69\, 60320 Frankfurt
+DESCRIPTION:1. Herren\n2. Bundesliga\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-herren-2027-01-09-leipzig@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270109T180000
+SUMMARY:MFBC Leipzig – FBC München
+LOCATION:Schulcampus Dösner Weg\, Leipzig
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Facts
+URL:https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-herren-2027-01-10-weissenfels@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270110T160000
+SUMMARY:UHC Sparkasse Weißenfels – FBC München
+LOCATION:Sporthalle West\, Weißenfels
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Facts
+URL:https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-herren-2027-01-16-ruesselsheim@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270116T153000
+SUMMARY:ASV München – Rüsselsheimer RK
+LOCATION:Heidemannhalle\, Paul-Hindemith-Allee 7\, 80939 München
+DESCRIPTION:1. Herren\n2. Bundesliga\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-01-16-obermenzing@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270116T173000
+SUMMARY:ASV München – TuS Obermenzing II
+LOCATION:Elektrahalle\, Elektrastraße 61\, 81925 München
+DESCRIPTION:1. Damen\nOberliga Bayern\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-herren-2027-01-16-berlin-rockets@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270116T180000
+DTEND;TZID=Europe/Berlin:20270116T200000
+SUMMARY:FBC München – Berlin Rockets
+LOCATION:Bildungscampus Riem\, Paul-Wassermann-Str. 16\, 81829 München
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nEintritt: 5 €\nQuelle: FBC München – Veranstaltungskalender
+URL:https://www.fbc-muenchen.de/event/1fbl_br/
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-damen-2027-01-17-linz@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270117T160000
+SUMMARY:UHC Linz – FBC München
+LOCATION:Rennerschule\, Linz
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+URL:https://floorballflash.at/competition/739/games
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-herren-2027-01-23-hanau@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270123T140000
+SUMMARY:ASV München – 1. Hanauer THC
+LOCATION:Heidemannhalle\, Paul-Hindemith-Allee 7\, 80939 München
+DESCRIPTION:1. Herren\n2. Bundesliga\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-01-23-wacker@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270123T170000
+SUMMARY:HC Wacker München – ASV München
+LOCATION:Gaißacherhalle\, Gaißacherstraße 8\, 81371 München
+DESCRIPTION:1. Damen\nOberliga Bayern\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-damen-2027-01-30-vsv@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270130T150000
+SUMMARY:FBC München – C.Hamp VSV Unihockey
+LOCATION:Bildungscampus Riem\, München
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+URL:https://floorballflash.at/competition/739/games
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-01-31-schweinfurt@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270131T130000
+SUMMARY:HC Schweinfurt – ASV München
+LOCATION:Spielort noch unbekannt
+DESCRIPTION:1. Damen\nOberliga Bayern\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-herren-2027-01-31-nuernberg@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270131T140000
+SUMMARY:HG Nürnberg – ASV München
+LOCATION:Spielort noch unbekannt
+DESCRIPTION:1. Herren\n2. Bundesliga\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-damen-2027-02-07-vsv@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270207T140000
+SUMMARY:C.Hamp VSV Unihockey – FBC München
+LOCATION:Lind\, Villach
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+URL:https://floorballflash.at/competition/739/games
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-02-21-rw@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270221T120000
+SUMMARY:ASV München – RW München
+LOCATION:Elektrahalle\, Elektrastraße 61\, 81925 München
+DESCRIPTION:1. Damen\nOberliga Bayern\nQuelle: ASV München – Spielplan
+URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-damen-2027-02-28-wfv@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270228T140000
+SUMMARY:WFV – FBC München
+LOCATION:Alterlaa\, Wien
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+URL:https://floorballflash.at/competition/739/games
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-damen-2027-03-06-dragons@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270306T150000
+DTEND;TZID=Europe/Berlin:20270306T170000
+SUMMARY:FBC München – FBC Dragons
+LOCATION:Bildungscampus Riem\, Paul-Wassermann-Str. 16\, 81829 München
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nKostenlos\nQuelle: FBC München – Veranstaltungskalender
+URL:https://www.fbc-muenchen.de/event/w-ifl-fbcd/
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-04-10@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270410T143000
+SUMMARY:Frankfurt 80 – ASV München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-04-17@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270417T153000
+SUMMARY:ASV München – Zehlendorf
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-04-18@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270418T110000
+SUMMARY:ASV München – TC BW Berlin
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-04-24@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270424T160000
+SUMMARY:Ludwigsburg – ASV München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-05-01@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270501T120000
+SUMMARY:ASV München – Frankenthal
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-05-02@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270502T120000
+SUMMARY:ASV München – Wiesbaden THC
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-05-09@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270509T143000
+SUMMARY:Lichterfelde – ASV München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-05-29@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270529T140000
+SUMMARY:ASV München – K. Stuttgart
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-feld-2-bundesliga-2027-06-06@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270606T141500
+SUMMARY:HTC Nürnberg – ASV München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
+URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+END:VEVENT
+END:VCALENDAR

@@ -1,17 +1,23 @@
 # Münchner Sportkalender
 
-Zentrale Anlaufstelle für Spieltermine und Sportveranstaltungen des FBC München (Floorball) und ASV München (Hockey).
+Eigenständiger, statischer Saison-Spielplan für die ersten Damen- und Herrenmannschaften von ASV München (Hockey) und FBC München (Floorball).
 
-## Umfang
+## Konzept: Begegnung statt Dashboard
 
-- FBC München: Floorball, Herren, Damen und Jugend, Heim- und Auswärtsspiele
-- ASV München: Hockey, Feld- und Hallenhockey, Herren, Damen und Jugend
-- Keine weiteren Vereine oder allgemeinen Sportveranstaltungen
+Die Liste ist der Hauptgegenstand. Jedes Spiel wird als typografische Begegnung gesetzt: Datum als zeitlicher Takt, Teams als eigentliche Schlagzeile, Uhrzeit und Wettbewerb als nachgeordnete Information. Die Saison ist in Monatsabschnitte gegliedert; die Detailansicht setzt dieselbe Begegnung groß fort. Die Papier-/Druck-Anmutung kommt aus dem redaktionellen Gebrauch – nicht aus dekorativen Linien, Nummern oder Karten.
 
-## Technik
+## Dateien
+- `index.html` – vier Inhaltsbereiche plus Detaildialog
+- `styles.css` – responsive Gestaltung
+- `app.js` – Filter, Favoriten, Spielorte, Details und ICS-Export
+- `events.js` – Spielplandaten
+- `calendar.ics` – abonnierbarer Kalenderfeed
 
-Statische Website mit HTML, CSS und JavaScript ohne externe Laufzeitabhängigkeiten.
+## Lokal starten
+Einfach `index.html` im Browser öffnen. Für Browser, die lokale Dateien einschränken, einen statischen HTTP-Server verwenden, z. B. `python3 -m http.server 8000`.
 
-## Projektstatus
+## Daten
+Datenstand: 2026-12-30. Die Daten stammen aus den in der Website genannten Vereins- und Ligaspielplänen. Vor einer Anreise bitte die Originalquelle prüfen; Änderungen der Spielansetzungen müssen in `events.js` und `calendar.ics` aktualisiert werden.
 
-Das Projektgerüst wird initialisiert. Die vollständige Website wird in einem separaten Branch umgesetzt.
+## Hinweis zum Feed
+Der abonnierbare Feed liegt unter `calendar.ics`. Bei einem statischen Hosting ist er nur dann aktuell, wenn diese Datei zusammen mit den Spieldaten neu erzeugt und veröffentlicht wird.
