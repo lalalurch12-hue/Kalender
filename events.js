@@ -23,10 +23,6 @@ window.SPORT_DATA = {
         "url": "https://www.asv-muc.de/media/downloads/hockey/ASV_Gesamtspielplan.pdf?m=1798480182"
       },
       {
-        "name": "hessenschau – Feldhockey 2. Bundesliga Süd",
-        "url": "https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html"
-      },
-      {
         "name": "Bayerischer Hockey-Verband",
         "url": "https://bayern.hockey.de/"
       },
