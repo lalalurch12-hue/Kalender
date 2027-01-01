@@ -176,37 +176,68 @@ h1 {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 115px;
-  padding-left: 17px;
+  min-height: 150px;
+  padding-left: 18px;
   border-left: 1px solid var(--line);
 }
-.intro-count {
-  display: flex;
-  align-items: baseline;
-  gap: 11px;
+.next-match {
+  margin-top: 13px;
 }
-.intro-count strong {
-  font-size: 55px;
-  line-height: .9;
+.next-match-list {
+  border-top: 1px solid var(--ink);
+}
+.next-match-link {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.next-match-link:hover .next-opponents { text-decoration: underline; text-underline-offset: 3px; }
+.next-date {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.next-date strong {
+  display: block;
+  color: var(--ink);
+  font-size: 27px;
   font-weight: 400;
-  letter-spacing: -.09em;
+  line-height: .9;
+  letter-spacing: -.08em;
   font-variant-numeric: tabular-nums;
 }
-.intro-count span {
-  color: var(--muted);
-  font-size: 10px;
+.next-match-info { min-width: 0; }
+.next-opponents {
+  display: block;
+  font-size: 12px;
   line-height: 1.2;
+  letter-spacing: -.025em;
 }
+.next-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.25;
+}
+.next-placeholder { color: var(--muted); font-size: 11px; }
 .intro-aside-foot {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 15px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 8px;
 }
+.intro-aside-foot strong { color: var(--ink); font-weight: 500; }
 .intro-aside-foot span:last-child { color: var(--ink); }
 .club-line {
   display: flex;
@@ -742,11 +773,14 @@ h1 {
   .intro-description { max-width: 360px; margin-top: 15px; font-size: 14px; }
   .intro-aside {
     min-height: 0;
-    padding: 11px 0 0;
+    padding: 13px 0 0;
     border-top: 1px solid var(--line);
     border-left: 0;
   }
-  .intro-count strong { font-size: 43px; }
+  .next-match { margin-top: 10px; }
+  .next-match-link { grid-template-columns: 35px minmax(0, 1fr); gap: 9px; }
+  .next-date strong { font-size: 24px; }
+  .next-opponents { font-size: 11px; }
   .intro-aside-foot { margin-top: 12px; }
   .club-line { flex-wrap: wrap; gap: 10px 16px; }
   .club-key { font-size: 9px; }
