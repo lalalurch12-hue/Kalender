@@ -183,3 +183,5 @@ const sideDate=$('#side-data-date');
 if(sideDate&&DATA.meta.dataStand)sideDate.textContent=fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'});
 
 render();renderNextMatch();renderVenues();renderSources();
+const requestedEvent=new URLSearchParams(location.search).get('event');
+if(requestedEvent)openDetail(requestedEvent);
