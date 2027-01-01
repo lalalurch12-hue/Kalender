@@ -21,7 +21,7 @@
       <a href="#abo" data-nav="abo">Abo</a>
     </nav>
     <div class="rail-season"><span>SAISON</span><strong>26—27</strong></div>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln" title="Farbschema wechseln">◑</button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln" aria-pressed="false" title="Farbschema wechseln">◑</button>
   </header>
 
   <main id="main">
@@ -38,13 +38,13 @@
             <h1 id="matches-title">Spiele</h1>
           </div>
           <div class="section-tools">
-            <span id="result-count">—</span>
+            <span id="result-count" aria-live="polite" aria-atomic="true">—</span>
             <button class="text-button" id="clear-filters" type="button">Filter zurücksetzen</button>
           </div>
         </div>
 
         <div class="filter-strip" aria-label="Spielplan filtern">
-          <label class="search-wrap"><span>Suchen</span><input id="search" type="search" placeholder="Team / Gegner"></label>
+          <label class="search-wrap"><span>Suchen</span><input id="search" type="search" placeholder="Team, Gegner oder Ort"></label>
           <label><span>Verein</span><select id="club"><option value="all">Alle</option><option value="asv">ASV München</option><option value="fbc">FBC München</option></select></label>
           <label><span>Team</span><select id="team"><option value="all">Alle</option><option value="damen">Damen</option><option value="herren">Herren</option></select></label>
           <label><span>Sport</span><select id="sport"><option value="all">Alle</option><option value="Hockey">Hockey</option><option value="Floorball">Floorball</option></select></label>
