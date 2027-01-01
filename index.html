@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfbf9">
+  <meta name="theme-color" content="#f8f8f6">
   <meta name="description" content="Spieltermine der ersten Mannschaften von ASV München und FBC München – Hockey und Floorball.">
   <title>Münchner Sportkalender — 2026/27</title>
   <link rel="stylesheet" href="styles.css">
@@ -15,50 +15,50 @@
 
   <aside class="masthead" aria-label="Seitennavigation">
     <a class="wordmark" href="#termine" aria-label="Münchner Sportkalender">
-      <span class="wordmark-mark">msk<span>/</span></span>
+      <span class="wordmark-mark">msk<span>×</span></span>
       <span class="wordmark-name">Münchner<br>Sportkalender</span>
     </a>
 
     <div class="season-stamp">
-      <span>SPIELZEIT</span>
+      <span>Saison</span>
       <strong>26 / 27</strong>
-      <small>MÜNCHEN, DE</small>
+      <small>München</small>
     </div>
 
     <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="#termine" data-nav="termine" class="active"><span>01</span>Spielplan</a>
-      <a href="#karte" data-nav="karte"><span>02</span>Spielorte</a>
-      <a href="#abo" data-nav="abo"><span>03</span>Kalender-Abo</a>
-      <a href="#info" data-nav="info"><span>04</span>Über das Projekt</a>
+      <a href="#termine" data-nav="termine" class="active">Spielplan</a>
+      <a href="#karte" data-nav="karte">Spielorte</a>
+      <a href="#abo" data-nav="abo">Kalender-Abo</a>
+      <a href="#info" data-nav="info">Über das Projekt</a>
     </nav>
 
     <div class="rail-footer">
-      <span>HOCKEY + FLOORBALL</span>
-      <span>UNABHÄNGIGER SPIELINDEX</span>
+      <span>Hockey und Floorball</span>
+      <span>Vier Mannschaften · Ein Kalender</span>
     </div>
   </aside>
 
   <main id="main">
     <header class="intro">
       <div class="intro-topline">
-        <span>Ein gemeinsamer Spielplan</span>
+        <span>München / Vereinssport</span>
         <span id="data-stand">Saison 2026 / 2027</span>
       </div>
 
       <div class="intro-grid">
         <div class="intro-heading">
-          <span class="intro-kicker">München · Vereinssport</span>
-          <h1>Münchner<br>Sportkalender</h1>
-          <p class="intro-description">Die ersten Damen- und Herrenmannschaften von ASV München und FBC München. Hockey und Floorball, zusammen in einem Kalender.</p>
+          <span class="intro-kicker">ASV München + FBC München</span>
+          <h1>Spielplan</h1>
+          <p class="intro-description">Die ersten Damen- und Herrenmannschaften. Hockey und Floorball, zusammen in einem Kalender.</p>
         </div>
 
         <div class="intro-aside">
-          <span class="eyebrow">ALS NÄCHSTES / SPIELTAG</span>
+          <span class="eyebrow">Als Nächstes</span>
           <div id="next-match" class="next-match">
             <span class="next-placeholder">Termine werden geladen …</span>
           </div>
           <div class="intro-aside-foot">
-            <span><strong id="event-count">—</strong> SPIELE IM INDEX</span>
+            <span><strong id="event-count">—</strong> Spiele im Index</span>
             <span>26—27</span>
           </div>
         </div>
@@ -67,15 +67,14 @@
       <div class="club-line">
         <span class="club-key"><i class="key-asv"></i><b>ASV München</b><small>Hockey</small></span>
         <span class="club-key"><i class="key-fbc"></i><b>FBC München</b><small>Floorball</small></span>
-        <span class="club-note">1. DAMEN · 1. HERREN</span>
+        <span class="club-note">1. Damen / 1. Herren</span>
       </div>
     </header>
 
     <section class="section-block" id="termine" aria-labelledby="matches-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 / ÜBERSICHT</span>
-          <h2 id="matches-title">Spielplan</h2>
+          <h2 id="matches-title">Alle Termine</h2>
         </div>
         <div class="section-tools">
           <span id="result-count">—</span>
@@ -99,7 +98,6 @@
     <section class="section-block places-section" id="karte" aria-labelledby="places-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">02 / ADRESSEN</span>
           <h2 id="places-title">Spielorte</h2>
         </div>
         <p class="section-deck">Hallen und Plätze, die in den Spielplänen genannt werden.</p>
@@ -110,18 +108,17 @@
     <section class="section-block subscribe-section" id="abo" aria-labelledby="subscribe-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 / KALENDER</span>
-          <h2 id="subscribe-title">Alle Termine im eigenen Kalender</h2>
+          <h2 id="subscribe-title">Kalender-Abo</h2>
         </div>
-        <span class="subscribe-mark">ICS · 2026/27</span>
+        <span class="subscribe-mark">ICS / 2026—27</span>
       </div>
       <div class="subscribe-grid">
         <div class="subscribe-copy">
-          <p>Der Kalender lässt sich als Datei laden oder dauerhaft abonnieren. Neue und geänderte Termine werden über den Feed übernommen.</p>
+          <p>Alle Termine lassen sich als Datei laden oder dauerhaft abonnieren. Neue und geänderte Termine werden über den Feed übernommen.</p>
           <a class="download-link" href="calendar.ics" download>Kalenderdatei herunterladen <span>↓</span></a>
         </div>
         <div class="feed-panel">
-          <span class="eyebrow">KALENDER-ADRESSE</span>
+          <span class="eyebrow">Kalender-Adresse</span>
           <code id="feed-url">calendar.ics</code>
           <div class="feed-actions">
             <button id="copy-feed" type="button">Adresse kopieren</button>
@@ -135,7 +132,6 @@
     <section class="section-block info-section" id="info" aria-labelledby="info-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 / HINTERGRUND</span>
           <h2 id="info-title">Über den Kalender</h2>
         </div>
       </div>
@@ -152,7 +148,7 @@
   </main>
 
   <footer class="footer">
-    <a href="#termine"><span class="footer-mark">msk/</span> Münchner Sportkalender ↑</a>
+    <a href="#termine"><span class="footer-mark">msk×</span> Münchner Sportkalender ↑</a>
     <span>Unabhängiges Projekt · Spielzeit 2026/27</span>
   </footer>
 
