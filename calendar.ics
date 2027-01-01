@@ -113,6 +113,15 @@ DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballfl
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
+UID:fbc-herren-2027-01-30-chemnitz@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270130T180000
+SUMMARY:Floor Fighters Chemnitz – FBC München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+END:VEVENT
+BEGIN:VEVENT
 UID:asv-damen-2027-01-31-schweinfurt@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270131T130000
@@ -131,6 +140,15 @@ DESCRIPTION:1. Herren\n2. Bundesliga\nQuelle: ASV München – Spielplan
 URL:https://www.asv-muc.de/aktuelles/spielplan.php
 END:VEVENT
 BEGIN:VEVENT
+UID:fbc-herren-2027-01-31-dresden@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270131T140000
+SUMMARY:Unihockey Igels Dresden – FBC München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+END:VEVENT
+BEGIN:VEVENT
 UID:fbc-damen-2027-02-07-vsv@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270207T140000
@@ -140,6 +158,15 @@ DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballfl
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
+UID:fbc-herren-2027-02-07-kaufering@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270207T160000
+SUMMARY:VfL Red Hocks Kaufering – FBC München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+END:VEVENT
+BEGIN:VEVENT
 UID:asv-damen-2027-02-21-rw@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270221T120000
@@ -147,6 +174,15 @@ SUMMARY:ASV München – RW München
 LOCATION:Elektrahalle\, Elektrastraße 61\, 81925 München
 DESCRIPTION:1. Damen\nOberliga Bayern\nQuelle: ASV München – Spielplan
 URL:https://www.asv-muc.de/aktuelles/spielplan.php
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-herren-2027-02-27-holzbuettgen@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270227T190000
+SUMMARY:DJK Holzbüttgen – FBC München
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:fbc-damen-2027-02-28-wfv@muenchner-sportkalender.de
@@ -168,22 +204,49 @@ DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nKostenlos\nQuelle: 
 URL:https://www.fbc-muenchen.de/event/w-ifl-fbcd/
 END:VEVENT
 BEGIN:VEVENT
+UID:fbc-herren-2027-03-06-leipzig@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270306T180000
+SUMMARY:FBC München – SC DHfK Leipzig
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+END:VEVENT
+BEGIN:VEVENT
+UID:fbc-herren-2027-03-20-bonn@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270320T180000
+SUMMARY:FBC München – SSF Dragons Bonn
+LOCATION:Spielort nicht angegeben
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+END:VEVENT
+BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-04-10@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270410T143000
 SUMMARY:Frankfurt 80 – ASV München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-04-17@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270417T153000
-SUMMARY:ASV München – Zehlendorf
+SUMMARY:Zehlendorfer Wespen – ASV München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-04-17-msc@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270417T180000
+SUMMARY:Münchner SC 2 – ASV München
+LOCATION:Münchner SC Sportanlage
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-04-18@muenchner-sportkalender.de
@@ -191,61 +254,133 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270418T110000
 SUMMARY:ASV München – TC BW Berlin
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-04-18-rosenheim@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270418T120000
+SUMMARY:SB DJK Rosenheim – ASV München
+LOCATION:SB DJK Rosenheim Sportanlage
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-04-24@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270424T160000
-SUMMARY:Ludwigsburg – ASV München
+SUMMARY:HC Ludwigsburg – ASV München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-04-25-rosenheim@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270425T110000
+SUMMARY:ASV München – SB DJK Rosenheim
+LOCATION:ASV München – Hockeyplätze
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-05-01@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270501T120000
-SUMMARY:ASV München – Frankenthal
+SUMMARY:ASV München – TG Frankenthal
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-05-01-rw@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270501T140000
+SUMMARY:ASV München – HLC RW München 1
+LOCATION:ASV München – Hockeyplätze
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-05-02@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270502T120000
-SUMMARY:ASV München – Wiesbaden THC
+SUMMARY:ASV München – Wiesbadener THC
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-05-02-obermenzing@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270502T140000
+SUMMARY:TuS C Obermenzing 2 – ASV München
+LOCATION:Bezirkssportanlage Obermenzing
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-05-06-wacker@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270506T110000
+SUMMARY:Wacker München 1 – ASV München
+LOCATION:HC Wacker – Sportanlage
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-05-08-erlangen@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270508T140000
+SUMMARY:ASV München – TB Erlangen 1
+LOCATION:ASV München – Hockeyplätze
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-05-09-fuerth@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270509T120000
+SUMMARY:ASV München – SpVgg Greuther Fürth 1
+LOCATION:ASV München – Hockeyplätze
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-05-09@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270509T143000
-SUMMARY:Lichterfelde – ASV München
+SUMMARY:TuS Lichterfelde – ASV München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-05-29@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270529T140000
-SUMMARY:ASV München – K. Stuttgart
+SUMMARY:ASV München – HTC Stuttgarter Kickers
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
+END:VEVENT
+BEGIN:VEVENT
+UID:asv-damen-2027-06-05-wacker@muenchner-sportkalender.de
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=Europe/Berlin:20270605T180000
+SUMMARY:ASV München – Wacker München 1
+LOCATION:ASV München – Hockeyplätze
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-06-06@muenchner-sportkalender.de
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270606T141500
-SUMMARY:HTC Nürnberg – ASV München
+SUMMARY:Nürnberger HTC – ASV München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: hessenschau – Feldhockey 2. Bundesliga Süd
-URL:https://www.hessenschau.de/sport/ergebnisse-tabellen/feldhockey-104~team_id-10315.html
+DESCRIPTION:1. Herren\n2. Bundesliga Süd\nQuelle: Hockey-Bundesliga
+URL:https://www.hockeybundesliga.de/team/53694
 END:VEVENT
 END:VCALENDAR
