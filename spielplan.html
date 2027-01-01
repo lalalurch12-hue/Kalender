@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#32105f">
+  <meta name="description" content="Spieltermine der ersten Mannschaften von ASV München und FBC München – Hockey und Floorball.">
+  <title>Spielplan — Münchner Sportkalender</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Spielplan</a>
+
+  <header class="masthead" aria-label="Seitennavigation">
+    <a class="wordmark" href="index.html" aria-label="Münchner Sportkalender">msk<span>/</span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="index.html">Startseite</a>
+      <a href="#termine" data-nav="termine" class="active" aria-current="location">Spielplan</a>
+      <a href="#karte" data-nav="karte">Orte</a>
+      <a href="#abo" data-nav="abo">Abo</a>
+    </nav>
+    <div class="rail-season"><span>SAISON</span><strong>26—27</strong></div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Zur Schwarz-Weiß-Ansicht wechseln" aria-pressed="false" title="Farbschema wechseln">schwarz-weiß</button>
+  </header>
+
+  <main id="main">
+    <div class="topline">
+      <span>ASV München · FBC München</span>
+      <span id="data-stand">SAISON 2026 / 2027</span>
+    </div>
+
+    <div class="workspace">
+      <section class="section-block schedule-panel" id="termine" aria-labelledby="matches-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SPIELZEIT 2026 / 27</span>
+            <h1 id="matches-title">Spiele</h1>
+          </div>
+          <div class="section-tools">
+            <span id="result-count" aria-live="polite" aria-atomic="true">—</span>
+            <button class="text-button" id="clear-filters" type="button" disabled>Filter zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="filter-strip" aria-label="Spielplan filtern">
+          <label class="search-wrap"><span>Suchen</span><input id="search" type="search" placeholder="Team, Gegner oder Ort"></label>
+          <label><span>Verein</span><select id="club"><option value="all">Alle</option><option value="asv">ASV München</option><option value="fbc">FBC München</option></select></label>
+          <label><span>Team</span><select id="team"><option value="all">Alle</option><option value="damen">Damen</option><option value="herren">Herren</option></select></label>
+          <label><span>Sport</span><select id="sport"><option value="all">Alle</option><option value="Hockey">Hockey</option><option value="Floorball">Floorball</option></select></label>
+          <label class="favorites-filter"><input id="favorites-only" type="checkbox"><span>Merkliste</span></label>
+        </div>
+
+        <div id="month-index" class="month-index" aria-label="Monatsnavigation"></div>
+        <div id="fixture-list" class="fixture-list" aria-live="polite"></div>
+        <p class="data-note">Spielansetzungen können sich ändern. Originalquellen vor der Anreise prüfen.</p>
+      </section>
+
+      <aside class="side-panel" aria-label="Kalenderübersicht">
+
+
+        <div class="side-intro">
+          <p>Spieltermine der ersten Damen- und Herrenmannschaften von ASV München und FBC München.</p>
+          <div class="side-disciplines">
+            <span>Hockey</span>
+            <span>Floorball</span>
+          </div>
+        </div>
+
+        <div class="next-panel">
+          <div class="panel-label"><span>Als Nächstes</span></div>
+          <div id="next-match" class="next-match">
+            <span class="next-placeholder">Termine werden geladen …</span>
+          </div>
+          <div class="event-total">
+            <strong id="event-count">—</strong>
+            <span>Begegnungen im Kalender</span>
+          </div>
+        </div>
+
+        <div class="team-register">
+          <div class="panel-label"><span>Mannschaften</span></div>
+          <div class="team-entry"><span class="team-symbol asv-symbol"></span><span>ASV München</span><small>1. Damen / 1. Herren</small></div>
+          <div class="team-entry"><span class="team-symbol fbc-symbol"></span><span>FBC München</span><small>Damen / Herren I</small></div>
+        </div>
+
+        <a class="side-subscribe" href="#abo">Kalender abonnieren <span>↗</span></a>
+        <div class="side-foot"><span>Unabhängiges Projekt</span></div>
+      </aside>
+    </div>
+
+    <section class="section-block places-section" id="karte" aria-labelledby="places-title">
+      <div class="section-head secondary-head">
+        <div>
+          <span class="eyebrow">ORTE</span>
+          <h2 id="places-title">Spielorte</h2>
+        </div>
+        <p class="section-deck">Hallen und Plätze, die in den Spielplänen genannt werden.</p>
+      </div>
+      <div id="venue-list" class="venue-list"></div>
+    </section>
+
+    <section class="section-block subscribe-section" id="abo" aria-labelledby="subscribe-title">
+      <div class="section-head secondary-head">
+        <div>
+          <span class="eyebrow">KALENDER</span>
+          <h2 id="subscribe-title">Abonnieren</h2>
+        </div>
+        <span class="subscribe-mark">Für Kalender-Apps</span>
+      </div>
+      <div class="subscribe-grid">
+        <div class="subscribe-copy">
+          <p>Alle Begegnungen als Datei laden oder dauerhaft abonnieren. Neue und geänderte Termine werden über den Feed übernommen.</p>
+          <a class="download-link" href="calendar.ics" download>Kalenderdatei herunterladen <span>↓</span></a>
+        </div>
+        <div class="feed-panel">
+          <span class="eyebrow">KALENDER-ADRESSE</span>
+          <code id="feed-url">calendar.ics</code>
+          <div class="feed-actions">
+            <button id="copy-feed" type="button">Adresse kopieren</button>
+            <a id="webcal-link" href="webcal://">In Kalender öffnen ↗</a>
+          </div>
+          <p>In Apple Kalender, Google Kalender, Outlook oder einer anderen Kalender-App als neues Kalenderabo hinzufügen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block info-section" id="info" aria-labelledby="info-title">
+      <div class="section-head secondary-head">
+        <div>
+          <span class="eyebrow">HINTERGRUND</span>
+          <h2 id="info-title">Über</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <p class="info-lead">Vier Mannschaften. Zwei Sportarten. Ein gemeinsamer Spielplan.</p>
+        <div class="info-copy">
+          <p>Erfasst werden die ersten Damen- und Herrenmannschaften des ASV München und des FBC München. Die Daten stammen aus den Spielplänen der Vereine und den jeweiligen Ligadiensten.</p>
+          <h3>QUELLEN</h3>
+          <ul id="source-list"></ul>
+          <p class="fineprint" id="source-date"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="index.html">msk/ — Münchner Sportkalender ↑</a>
+    <span>Spielzeit 2026/27 · München</span>
+    <a href="#info">Über das Projekt ↗</a>
+  </footer>
+
+  <dialog id="match-dialog" class="match-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" aria-label="Detailansicht schließen">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
