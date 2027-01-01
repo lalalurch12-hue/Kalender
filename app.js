@@ -140,7 +140,7 @@ const feed=new URL('calendar.ics',location.href).href;$('#feed-url').textContent
 $('#copy-feed').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(feed);$('#copy-feed').textContent='Kopiert ✓'}catch{$('#copy-feed').textContent='Kopieren nicht möglich'}});
 const dataDate=DATA.meta.dataStand?fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 $('#data-stand').textContent='Datenstand: '+dataDate;
-const navLinks=[...document.querySelectorAll('.main-nav a')];
+const navLinks=[...document.querySelectorAll('.main-nav a[href^="#"]')];
 function setActiveNav(id){
  navLinks.forEach(link=>{
   const active=link.getAttribute('href')==='#'+id;
