@@ -33,6 +33,10 @@ window.SPORT_DATA = {
       {
         "name": "FloorballConnect – FBC München Herren 2026/27",
         "url": "https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season"
+      },
+      {
+        "name": "Hockey-Bundesliga – ASV München 2. Bundesliga Herren",
+        "url": "https://www.hockeybundesliga.de/team/53694"
       }
     ]
   },
