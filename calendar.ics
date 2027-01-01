@@ -36,7 +36,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270109T180000
 SUMMARY:MFBC Leipzig – FBC München
 LOCATION:Schulcampus Dösner Weg\, Leipzig
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Facts
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Fac
+ ts
 URL:https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/
 END:VEVENT
 BEGIN:VEVENT
@@ -45,7 +46,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270110T160000
 SUMMARY:UHC Sparkasse Weißenfels – FBC München
 LOCATION:Sporthalle West\, Weißenfels
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Facts
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: Floorball Fac
+ ts
 URL:https://www.floorball-facts.de/verein/floorball-club-muenchen-e-v/
 END:VEVENT
 BEGIN:VEVENT
@@ -73,7 +75,8 @@ DTSTART;TZID=Europe/Berlin:20270116T180000
 DTEND;TZID=Europe/Berlin:20270116T200000
 SUMMARY:FBC München – Berlin Rockets
 LOCATION:Bildungscampus Riem\, Paul-Wassermann-Str. 16\, 81829 München
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nEintritt: 5 €\nQuelle: FBC München – Veranstaltungskalender
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nEintritt: 5 €\nQuel
+ le: FBC München – Veranstaltungskalender
 URL:https://www.fbc-muenchen.de/event/1fbl_br/
 END:VEVENT
 BEGIN:VEVENT
@@ -82,7 +85,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270117T160000
 SUMMARY:UHC Linz – FBC München
 LOCATION:Rennerschule\, Linz
-DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorb
+ allflash
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
@@ -109,7 +113,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270130T150000
 SUMMARY:FBC München – C.Hamp VSV Unihockey
 LOCATION:Bildungscampus Riem\, München
-DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorb
+ allflash
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
@@ -118,8 +123,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270130T180000
 SUMMARY:Floor Fighters Chemnitz – FBC München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-damen-2027-01-31-schweinfurt@muenchner-sportkalender.de
@@ -145,8 +152,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270131T140000
 SUMMARY:Unihockey Igels Dresden – FBC München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:fbc-damen-2027-02-07-vsv@muenchner-sportkalender.de
@@ -154,7 +163,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270207T140000
 SUMMARY:C.Hamp VSV Unihockey – FBC München
 LOCATION:Lind\, Villach
-DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorb
+ allflash
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
@@ -163,8 +173,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270207T160000
 SUMMARY:VfL Red Hocks Kaufering – FBC München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-damen-2027-02-21-rw@muenchner-sportkalender.de
@@ -181,8 +193,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270227T190000
 SUMMARY:DJK Holzbüttgen – FBC München
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:fbc-damen-2027-02-28-wfv@muenchner-sportkalender.de
@@ -190,7 +204,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270228T140000
 SUMMARY:WFV – FBC München
 LOCATION:Alterlaa\, Wien
-DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorballflash
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nQuelle: Floorb
+ allflash
 URL:https://floorballflash.at/competition/739/games
 END:VEVENT
 BEGIN:VEVENT
@@ -200,7 +215,8 @@ DTSTART;TZID=Europe/Berlin:20270306T150000
 DTEND;TZID=Europe/Berlin:20270306T170000
 SUMMARY:FBC München – FBC Dragons
 LOCATION:Bildungscampus Riem\, Paul-Wassermann-Str. 16\, 81829 München
-DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nKostenlos\nQuelle: FBC München – Veranstaltungskalender
+DESCRIPTION:Damen\n3 Nations W-IFL / ÖFBV Bundesliga Damen\nKostenlos\nQue
+ lle: FBC München – Veranstaltungskalender
 URL:https://www.fbc-muenchen.de/event/w-ifl-fbcd/
 END:VEVENT
 BEGIN:VEVENT
@@ -209,8 +225,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270306T180000
 SUMMARY:FBC München – SC DHfK Leipzig
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:fbc-herren-2027-03-20-bonn@muenchner-sportkalender.de
@@ -218,8 +236,10 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270320T180000
 SUMMARY:FBC München – SSF Dragons Bonn
 LOCATION:Spielort nicht angegeben
-DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConnect
-URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-27-regular-season
+DESCRIPTION:Herren I\n1. Floorball Bundesliga Herren\nQuelle: FloorballConn
+ ect
+URL:https://stats.floorballconnect.com/fbc-munchen-26-27-regular-season-26-
+ 27-regular-season
 END:VEVENT
 BEGIN:VEVENT
 UID:asv-feld-2-bundesliga-2027-04-10@muenchner-sportkalender.de
@@ -245,7 +265,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270417T180000
 SUMMARY:Münchner SC 2 – ASV München
 LOCATION:Münchner SC Sportanlage
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -263,7 +284,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270418T120000
 SUMMARY:SB DJK Rosenheim – ASV München
 LOCATION:SB DJK Rosenheim Sportanlage
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -281,7 +303,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270425T110000
 SUMMARY:ASV München – SB DJK Rosenheim
 LOCATION:ASV München – Hockeyplätze
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -299,7 +322,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270501T140000
 SUMMARY:ASV München – HLC RW München 1
 LOCATION:ASV München – Hockeyplätze
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -317,7 +341,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270502T140000
 SUMMARY:TuS C Obermenzing 2 – ASV München
 LOCATION:Bezirkssportanlage Obermenzing
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -326,7 +351,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270506T110000
 SUMMARY:Wacker München 1 – ASV München
 LOCATION:HC Wacker – Sportanlage
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -335,7 +361,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270508T140000
 SUMMARY:ASV München – TB Erlangen 1
 LOCATION:ASV München – Hockeyplätze
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -344,7 +371,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270509T120000
 SUMMARY:ASV München – SpVgg Greuther Fürth 1
 LOCATION:ASV München – Hockeyplätze
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
@@ -371,7 +399,8 @@ DTSTAMP:20270101T120000Z
 DTSTART;TZID=Europe/Berlin:20270605T180000
 SUMMARY:ASV München – Wacker München 1
 LOCATION:ASV München – Hockeyplätze
-DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerischer Hockey-Verband
+DESCRIPTION:1. Damen\nBayern Oberliga Damen Feld 2026/27\nQuelle: Bayerisch
+ er Hockey-Verband
 URL:https://bayern.hockey.de/team/54201
 END:VEVENT
 BEGIN:VEVENT
