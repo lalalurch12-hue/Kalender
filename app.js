@@ -66,7 +66,6 @@ document.addEventListener('click',e=>{
  const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
  const row=e.target.closest('[data-open]');if(row&&!e.target.closest('button')){e.preventDefault();openDetail(row.dataset.open)}
 });
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-open]')){e.preventDefault();openDetail(e.target.dataset.open)}});
 $('#dialog-close').addEventListener('click',()=>$('#match-dialog').close());
 $('#match-dialog').addEventListener('click',e=>{if(e.target===$('#match-dialog'))$('#match-dialog').close()});
 [['search','search'],['club','club'],['team','team'],['sport','sport']].forEach(([id,key])=>$('#'+id).addEventListener(id==='search'?'input':'change',e=>{state[key]=e.target.value;render()}));
