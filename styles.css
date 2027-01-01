@@ -2350,3 +2350,27 @@ h2 {
   .match-poster:hover { transform:translateY(-5px) rotate(0); }
   .feature-card:hover { filter:saturate(1.12); }
 }
+
+/* Letter-spacing correction: keep display typography bold, not compressed. */
+.home-page .home-logo,
+.home-page .footer-logo { letter-spacing:-.055em; }
+.home-page .feature-intro h1 { letter-spacing:-.045em; }
+.home-page .feature-match h2 { letter-spacing:-.028em; overflow-wrap:normal; }
+.home-page .feature-date strong { letter-spacing:-.045em; }
+.home-page .home-section-heading h2 { letter-spacing:-.045em; }
+.home-page .poster-date-block strong { letter-spacing:-.045em; }
+.home-page .poster-opponents { letter-spacing:-.02em; overflow-wrap:normal; }
+.home-page .team-row-name { letter-spacing:-.035em; }
+.home-page .project-poster strong { letter-spacing:-.045em; }
+.home-page .project-copy h2 { letter-spacing:-.04em; }
+.home-page .home-subscribe h2 { letter-spacing:-.04em; }
+.home-page .home-menu a { letter-spacing:0; }
+@media(max-width:650px) {
+  .home-page .feature-intro h1 { letter-spacing:-.035em; }
+  .home-page .feature-match h2 { letter-spacing:-.02em; }
+  .home-page .home-section-heading h2,
+  .home-page .project-copy h2,
+  .home-page .home-subscribe h2 { letter-spacing:-.03em; }
+  .home-page .poster-opponents,
+  .home-page .team-row-name { letter-spacing:-.015em; }
+}
