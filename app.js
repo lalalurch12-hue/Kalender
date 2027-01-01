@@ -27,7 +27,7 @@ function fixture(e){
  '<span class="fixture-match"><span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</span>'+
  '<span class="fixture-meta"><span class="'+(e.club==='asv'?'club-asv':'club-fbc')+'">'+clubName(e)+'</span><span>'+esc(e.team)+'</span><span>'+esc(e.discipline)+'</span><span>'+(e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier')+'</span></span></span>'+
  '<span class="fixture-time">'+esc(time(e))+'<small>'+esc(e.competition)+'</small></span></a>'+
- '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="Begegnung merken" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
+ '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="'+(fav?'Aus Merkliste entfernen':'Zur Merkliste hinzufügen')+'" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
 }
 function render(){
  const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
@@ -47,7 +47,7 @@ function renderSources(){
 function openDetail(id){
  const e=events.find(x=>x.id===id);if(!e)return;
  const d=$('#match-dialog');
- $('#dialog-content').innerHTML='<div class="detail-kicker">'+esc(clubName(e))+' / '+esc(e.discipline)+' / '+esc(e.team)+'</div><div class="detail-date">'+esc(fmtDate(e.date))+' · '+esc(time(e))+'</div><h2 class="detail-teams">'+esc(e.homeTeam||e.team)+'<br><em>gegen</em><br>'+esc(e.awayTeam||e.competition)+'</h2><div class="detail-grid">'+
+ $('#dialog-content').innerHTML='<div class="detail-kicker">'+esc(clubName(e))+' / '+esc(e.discipline)+' / '+esc(e.team)+'</div><div class="detail-date">'+esc(fmtDate(e.date))+' · '+esc(time(e))+'</div><h2 id="dialog-title" class="detail-teams">'+esc(e.homeTeam||e.team)+'<br><em>gegen</em><br>'+esc(e.awayTeam||e.competition)+'</h2><div class="detail-grid">'+
  [['Wettbewerb',e.competition],['Mannschaft',e.team],['Spielort',e.venue],['Ansetzung',e.homeAway==='heim'?'Heimspiel':e.homeAway==='auswaerts'?'Auswärtsspiel':'Turnier / Spieltag'],['Verein',clubName(e)],['Sport',e.discipline]].map(([k,v])=>'<div class="detail-cell"><small>'+k+'</small><strong>'+esc(v||'Keine Angabe')+'</strong></div>').join('')+'</div>'+
  (e.note?'<p>'+esc(e.note)+'</p>':'')+'<div class="detail-actions"><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Original-Spielplan ↗</a>'+(venueKnown(e.venue)?'<a href="https://www.openstreetmap.org/search?query='+encodeURIComponent(e.venue)+'" target="_blank" rel="noopener">Spielort auf Karte ↗</a>':'')+'<button type="button" id="detail-ics">Termin als ICS laden ↓</button></div>';
  d.showModal();
