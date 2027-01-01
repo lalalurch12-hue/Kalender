@@ -347,6 +347,25 @@ h1 {
   white-space: nowrap;
 }
 .favorites-filter input { accent-color: var(--ink); }
+.month-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 17px;
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.month-index a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+.month-index a:hover, .month-index a:focus-visible { color: var(--ink); }
+.month-index small { color: #a1a19b; font-size: 8px; }
+.month-group { scroll-margin-top: 20px; }
 .fixture-list { counter-reset: fixture; }
 .month-group {
   display: grid;
