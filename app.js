@@ -95,7 +95,7 @@ $('#clear-filters').addEventListener('click',()=>{Object.assign(state,{search:''
 const feed=new URL('calendar.ics',location.href).href;$('#feed-url').textContent=feed;$('#webcal-link').href=feed.replace(/^https?:/,'webcal:');
 $('#copy-feed').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(feed);$('#copy-feed').textContent='Kopiert ✓'}catch{$('#copy-feed').textContent='Kopieren nicht möglich'}});
 const dataDate=DATA.meta.dataStand?fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'}):'';
-$('#data-stand').textContent='DATENSTAND '+dataDate;
+$('#data-stand').textContent='Datenstand: '+dataDate;
 document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
 
 const themeButton=$('#theme-toggle');
