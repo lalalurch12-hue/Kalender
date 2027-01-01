@@ -1117,3 +1117,35 @@ h1, h2 { color: var(--ink); }
 .side-intro { max-width: 470px; }
 .side-intro p { max-width: 430px; }
 .side-foot { justify-content: flex-start; }
+
+
+/* Interaction details: predictable focus and honest control states */
+.text-button:disabled {
+  opacity: .42;
+  border-bottom-color: transparent;
+  cursor: default;
+}
+.text-button:not(:disabled):hover {
+  color: var(--signal);
+}
+.main-nav a:focus-visible,
+.theme-toggle:focus-visible,
+.text-button:focus-visible,
+.fixture-open:focus-visible,
+.fixture-fav:focus-visible,
+.filter-strip input:focus-visible,
+.filter-strip select:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.fixture-open:focus-visible { border-radius: 1px; }
+.fixture:focus-within { background: var(--paper-soft); }
+.fixture:focus-within .fixture-date small,
+.fixture:focus-within .fixture-meta,
+.fixture:focus-within .fixture-teams .versus,
+.fixture:focus-within .fixture-time small { color: var(--muted); }
+.theme-toggle[aria-pressed="true"] { color: #ffb59e; }
+@media (max-width: 720px) {
+  .text-button { font-size: 10px; }
+  .fixture:focus-within { margin-inline: -5px; padding-inline: 5px; }
+}
