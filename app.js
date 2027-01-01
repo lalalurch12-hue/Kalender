@@ -29,6 +29,25 @@ function fixture(e){
  '<span class="fixture-time">'+esc(time(e))+'<small>'+esc(e.competition)+'</small></span></a>'+
  '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="'+(fav?'Aus Merkliste entfernen':'Zur Merkliste hinzufügen')+'" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
 }
+function renderNextMatch(){
+ const today=new Date();
+ const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ const upcoming=events.filter(e=>e.date>=todayKey).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+ const host=$('#next-match');
+ if(!upcoming.length){host.innerHTML='<span class="next-placeholder">Keine weiteren Begegnungen angesetzt.</span>';return;}
+ const nextDate=upcoming[0].date;
+ const items=upcoming.filter(e=>e.date===nextDate).slice(0,2);
+ const date=new Date(nextDate+'T12:00:00');
+ const day=date.toLocaleDateString('de-DE',{day:'2-digit'});
+ const month=date.toLocaleDateString('de-DE',{month:'short'}).replace('.','');
+ host.innerHTML='<div class="next-match-list">'+items.map(e=>{
+  const venue=e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier';
+  return '<a class="next-match-link" data-open="'+esc(e.id)+'" href="#termine">'+
+   '<span class="next-date"><strong>'+day+'</strong>'+esc(month)+'</span>'+
+   '<span class="next-match-info"><span class="next-opponents">'+esc(e.homeTeam||e.team)+' <span class="versus">–</span> '+esc(e.awayTeam||e.competition)+'</span>'+
+   '<span class="next-meta">'+esc(e.time||'Zeit offen')+' · '+esc(e.team)+' · '+venue+'</span></span></a>';
+ }).join('')+'</div>';
+}
 function render(){
  const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
  if(!list.length){$('#fixture-list').innerHTML='<div class="empty">Keine Begegnungen für diese Auswahl.</div>';return;}
@@ -76,4 +95,4 @@ $('#copy-feed').addEventListener('click',async()=>{try{await navigator.clipboard
 const dataDate=DATA.meta.dataStand?fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 $('#data-stand').textContent='DATENSTAND '+dataDate;
 document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
-render();renderVenues();renderSources();
+render();renderNextMatch();renderVenues();renderSources();
