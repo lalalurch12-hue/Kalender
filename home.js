@@ -27,7 +27,7 @@
     const time = e.time || 'Zeit offen';
     const place = e.homeAway === 'heim' ? 'Heim' : e.homeAway === 'auswaerts' ? 'Auswärts' : 'Turnier';
     const detail = [clubName(e), e.team, e.discipline || e.sport, e.competition].filter(Boolean).join(' · ');
-    return '<a class="home-match" href="spielplan.html" aria-label="' + esc(game + ', ' + day + '. ' + month + ', ' + time) + '">' +
+    return '<a class="home-match" href="spielplan.html?event=' + encodeURIComponent(e.id) + '" aria-label="' + esc(game + ', ' + day + '. ' + month + ', ' + time) + '">' +
       '<span class="home-match-date"><strong>' + esc(day) + '</strong><span>' + esc(weekday + ' / ' + month) + '</span></span>' +
       '<span class="home-match-main"><strong>' + esc(game) + '</strong><small>' + esc(detail) + '</small></span>' +
       '<span class="home-match-side"><strong>' + esc(time) + '</strong><span>' + esc(place) + '</span></span>' +
