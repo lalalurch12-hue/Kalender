@@ -161,17 +161,22 @@ if('IntersectionObserver' in window){
 }
 
 const themeButton=$('#theme-toggle');
-const savedTheme=(()=>{try{return localStorage.getItem('msk-theme')}catch{return null}})();
-function applyTheme(theme){
- if(theme==='dark')document.documentElement.dataset.theme='dark';
- else delete document.documentElement.dataset.theme;
- if(themeButton)themeButton.setAttribute('aria-pressed',String(theme==='dark'));
+const savedPalette=(()=>{try{return localStorage.getItem('msk-palette')}catch{return null}})();
+function applyPalette(mode){
+ const monochrome=mode==='mono';
+ if(monochrome)document.documentElement.dataset.palette='mono';
+ else delete document.documentElement.dataset.palette;
+ if(themeButton){
+  themeButton.textContent=monochrome?'bunt statt braun':'schwarz-weiß';
+  themeButton.setAttribute('aria-pressed',String(monochrome));
+  themeButton.setAttribute('aria-label',monochrome?'Zur bunten Ansicht wechseln':'Zur Schwarz-Weiß-Ansicht wechseln');
+ }
 }
-applyTheme(savedTheme==='dark'?'dark':'light');
+applyPalette(savedPalette==='mono'?'mono':'color');
 if(themeButton)themeButton.addEventListener('click',()=>{
- const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
- applyTheme(next);
- try{localStorage.setItem('msk-theme',next)}catch{}
+ const next=document.documentElement.dataset.palette==='mono'?'color':'mono';
+ applyPalette(next);
+ try{localStorage.setItem('msk-palette',next)}catch{}
 });
 const sideDate=$('#side-data-date');
 if(sideDate&&DATA.meta.dataStand)sideDate.textContent=fmtDate(DATA.meta.dataStand,{day:'2-digit',month:'2-digit',year:'numeric'});
