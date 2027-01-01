@@ -21,12 +21,13 @@ const filtered=()=>events.filter(e=>{
 function fixture(e){
  const fav=state.favorites.has(e.id);
  const date=new Date(e.date+'T12:00:00');
- return '<article class="fixture" data-open="'+esc(e.id)+'" tabindex="0" role="button" aria-label="Details: '+esc(matchName(e))+'">'+
- '<div class="fixture-date">'+date.getDate()+'<small>'+date.toLocaleDateString('de-DE',{weekday:'short'})+'</small></div>'+
- '<div class="fixture-match"><div class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</div>'+
- '<div class="fixture-meta"><span class="'+(e.club==='asv'?'club-asv':'club-fbc')+'">'+clubName(e)+'</span><span>'+esc(e.team)+'</span><span>'+esc(e.discipline)+'</span><span>'+(e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier')+'</span></div></div>'+
- '<div class="fixture-time">'+esc(time(e))+'<small>'+esc(e.competition)+'</small></div>'+
- '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="Merken" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
+ return '<article class="fixture">'+
+ '<a class="fixture-open" data-open="'+esc(e.id)+'" href="#termine" aria-label="Details: '+esc(matchName(e))+'">'+
+ '<span class="fixture-date">'+date.getDate()+'<small>'+date.toLocaleDateString('de-DE',{weekday:'short'})+'</small></span>'+
+ '<span class="fixture-match"><span class="fixture-teams">'+esc(e.homeTeam||e.team)+' <span class="versus">gegen</span> '+esc(e.awayTeam||e.competition)+'</span>'+
+ '<span class="fixture-meta"><span class="'+(e.club==='asv'?'club-asv':'club-fbc')+'">'+clubName(e)+'</span><span>'+esc(e.team)+'</span><span>'+esc(e.discipline)+'</span><span>'+(e.homeAway==='heim'?'Heim':e.homeAway==='auswaerts'?'Auswärts':'Turnier')+'</span></span></span>'+
+ '<span class="fixture-time">'+esc(time(e))+'<small>'+esc(e.competition)+'</small></span></a>'+
+ '<button class="fixture-fav" data-fav="'+esc(e.id)+'" aria-label="Begegnung merken" aria-pressed="'+fav+'" type="button">'+(fav?'★':'☆')+'</button></article>';
 }
 function render(){
  const list=filtered();$('#result-count').textContent=list.length+' / '+events.length+' Spiele';$('#event-count').textContent=String(events.length).padStart(2,'0');
@@ -65,7 +66,7 @@ document.addEventListener('click',e=>{
  const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
  const row=e.target.closest('[data-open]');if(row&&!e.target.closest('button'))openDetail(row.dataset.open);
 });
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();openDetail(e.target.dataset.open)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-open]')){e.preventDefault();openDetail(e.target.dataset.open)}});
 $('#dialog-close').addEventListener('click',()=>$('#match-dialog').close());
 $('#match-dialog').addEventListener('click',e=>{if(e.target===$('#match-dialog'))$('#match-dialog').close()});
 [['search','search'],['club','club'],['team','team'],['sport','sport']].forEach(([id,key])=>$('#'+id).addEventListener(id==='search'?'input':'change',e=>{state[key]=e.target.value;render()}));
