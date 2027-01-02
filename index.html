@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f0dc">
-  <meta name="description" content="Spieltermine von ASV München und FBC München: Hockey und Floorball, Damen und Herren, übersichtlich in einem Kalender.">
-  <title>Münchner Sportkalender — Hockey und Floorball</title>
+  <meta name="theme-color" content="#29204f">
+  <meta name="description" content="Hockey und Floorball in München: Spieltage der ersten Damen- und Herrenmannschaften von ASV München und FBC München.">
+  <title>Münchner Sportkalender — Hockey &amp; Floorball</title>
   <link rel="stylesheet" href="styles.css">
   <script src="events.js" defer></script>
   <script src="home.js" defer></script>
@@ -13,154 +13,178 @@
 <body class="home-page" data-home-palette="color">
   <a class="skip" href="#home-content">Zum Inhalt springen</a>
 
-  <header class="editorial-header">
-    <a class="editorial-brand" href="index.html" aria-label="Münchner Sportkalender">
-      <strong>msk<span>/</span></strong>
-      <span>Münchner<br>Sportkalender</span>
-    </a>
-    <nav class="editorial-nav" aria-label="Hauptnavigation">
+  <header class="home-header">
+    <a class="home-logo" href="index.html" aria-label="Münchner Sportkalender Startseite">msk<span>/</span></a>
+    <nav class="home-nav" aria-label="Hauptnavigation">
       <a href="spielplan.html">Spielplan</a>
       <a href="#mannschaften">Mannschaften</a>
-      <a href="#spielorte">Spielorte</a>
-      <a href="#projekt">Projekt</a>
+      <a href="spielplan.html#karte">Spielorte</a>
     </nav>
-    <div class="editorial-tools">
-      <button type="button" class="palette-control" id="palette-control" aria-label="Farbdarstellung umschalten" aria-pressed="false">S/W <span>○</span></button>
-      <a href="spielplan.html#abo" class="editorial-subscribe">Kalender-Abo ↗</a>
+    <div class="home-header-actions">
+      <div class="palette-switch" aria-label="Darstellung">
+        <button type="button" data-palette-choice="color" aria-pressed="true">Bunt</button>
+        <button type="button" data-palette-choice="mono" aria-pressed="false">S/W</button>
+      </div>
+      <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-menu">Menü <span>＋</span></button>
     </div>
+    <nav class="home-menu" id="home-menu" aria-label="Alle Bereiche" hidden>
+      <div>
+        <span class="home-menu-label">Entdecken</span>
+        <a href="spielplan.html">Alle Begegnungen <span>↗</span></a>
+        <a href="#mannschaften">Die Mannschaften <span>↗</span></a>
+        <a href="spielplan.html#karte">Spielorte <span>↗</span></a>
+      </div>
+      <div>
+        <span class="home-menu-label">Informieren</span>
+        <a href="#projekt">Über das Projekt <span>↗</span></a>
+        <a href="spielplan.html#info">Quellen &amp; Hinweise <span>↗</span></a>
+        <a href="spielplan.html#abo">Kalender abonnieren <span>↗</span></a>
+      </div>
+    </nav>
   </header>
 
-  <main id="home-content" class="editorial-home">
-    <div class="editorial-overline">
-      <span>UNABHÄNGIGER SPIELKALENDER</span>
-      <span>MÜNCHEN · SAISON 2026/27</span>
+  <main id="home-content" class="home-main">
+    <div class="home-ribbon">
+      <span>ASV MÜNCHEN&nbsp; / &nbsp;FBC MÜNCHEN</span>
+      <span>HOCKEY &nbsp;·&nbsp; FLOORBALL</span>
+      <span>SAISON 2026—27</span>
     </div>
 
-    <section class="editorial-intro" aria-labelledby="home-title">
-      <div class="intro-main">
-        <p class="section-kicker">HOCKEY / FLOORBALL</p>
-        <h1 id="home-title">Zwei Sportarten.<br><em>Ein Spielplan.</em></h1>
-        <p class="intro-text">Hier findest du die Spieltermine der ersten Damen- und Herrenmannschaften von ASV München und FBC München. Alle Spieltage, zwei Vereine, ein gemeinsamer Überblick.</p>
-        <a class="intro-link" href="spielplan.html">Zum vollständigen Spielplan <span>↗</span></a>
+    <section class="home-feature-section" aria-labelledby="feature-heading">
+      <div class="feature-intro">
+        <span class="home-kicker"><i></i> MÜNCHNER SPORTKALENDER</span>
+        <h1 id="feature-heading">Der Spieltag<br>gehört auf den<br><em>Plan.</em></h1>
+        <p>Die ersten Damen- und Herrenmannschaften von ASV München und FBC München. Ein gemeinsamer Blick auf Hockey und Floorball in der Stadt.</p>
+        <a class="feature-all-link" href="spielplan.html">Alle Spiele ansehen <span>↗</span></a>
       </div>
-      <aside class="next-matchday" aria-labelledby="next-matchday-title">
-        <div class="next-matchday-head">
-          <span id="next-matchday-title">DER NÄCHSTE SPIELTAG</span>
-          <span id="next-matchday-count">—</span>
-        </div>
-        <div id="home-feature" class="next-matchday-content" aria-live="polite">
-          <p class="loading-note">Die nächsten Termine werden geladen …</p>
-        </div>
-        <div class="next-matchday-foot">
-          <span>Alle Angaben ohne Gewähr</span>
-          <a href="spielplan.html">Details im Spielplan ↗</a>
-        </div>
-      </aside>
-    </section>
-
-    <section class="editorial-calendar" aria-labelledby="calendar-heading">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">DIE KOMMENDEN WOCHEN</p>
-          <h2 id="calendar-heading">Was ansteht.</h2>
-        </div>
-        <p>Die nächsten angesetzten Begegnungen aus beiden Spielbetrieben. Termine lassen sich einzeln öffnen und im vollständigen Spielplan filtern.</p>
+      <div class="feature-current" id="home-feature" aria-live="polite">
+        <div class="feature-loading">Nächste Begegnung wird geladen …</div>
       </div>
-      <div id="home-calendar" class="home-calendar" aria-live="polite">
-        <p class="loading-note">Spieltermine werden geladen …</p>
-      </div>
-      <div class="calendar-bottom">
-        <span><strong id="home-event-count">—</strong> Begegnungen in der Saison 2026/27</span>
-        <a href="spielplan.html">Alle Termine und Filter <span>↗</span></a>
+      <div class="feature-footline">
+        <span>01 — DER NÄCHSTE TERMIN</span>
+        <span>DATEN AUS VEREINS- UND LIGASPIELPLÄNEN</span>
       </div>
     </section>
 
-    <section class="editorial-teams" id="mannschaften" aria-labelledby="teams-heading">
-      <div class="section-heading">
+    <section class="home-poster-section" aria-labelledby="poster-heading">
+      <div class="home-section-heading">
         <div>
-          <p class="section-kicker">DIE VEREINE</p>
+          <span class="home-eyebrow">WEITERE SPIELTAGE</span>
+          <h2 id="poster-heading">Schon was vor?</h2>
+        </div>
+        <p>Die nächsten Termine – als kleine Spieltagsplakate. Ein Klick führt direkt zur Begegnung.</p>
+      </div>
+      <div class="home-filter-row" role="group" aria-label="Spieltermine nach Sport oder Verein filtern">
+        <span class="home-filter-label">Auswahl</span>
+        <button type="button" class="home-filter is-active" data-home-filter="all" aria-pressed="true">Alle</button>
+        <button type="button" class="home-filter" data-home-filter="Hockey" aria-pressed="false">Hockey</button>
+        <button type="button" class="home-filter" data-home-filter="Floorball" aria-pressed="false">Floorball</button>
+        <button type="button" class="home-filter" data-home-filter="asv" aria-pressed="false">ASV</button>
+        <button type="button" class="home-filter" data-home-filter="fbc" aria-pressed="false">FBC</button>
+      </div>
+      <div id="home-posters" class="home-posters" aria-live="polite">
+        <p class="home-loading">Spieltermine werden geladen …</p>
+      </div>
+      <div class="home-section-bottom">
+        <span><strong id="home-event-count">—</strong> Begegnungen in der Saison</span>
+        <a href="spielplan.html">Zum vollständigen Spielplan <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="home-team-section" id="mannschaften" aria-labelledby="teams-heading">
+      <div class="home-section-heading">
+        <div>
+          <span class="home-eyebrow">ZWEI VEREINE · VIER TEAMS</span>
           <h2 id="teams-heading">Wer spielt?</h2>
         </div>
-        <p>Hockey und Floorball haben ihre eigenen Wettbewerbe und Spielorte. Der Kalender führt die vier ersten Mannschaften zusammen.</p>
+        <p>Hockey und Floorball haben ihre eigenen Ligen und Spielorte. Hier laufen die Termine zusammen.</p>
       </div>
-      <div class="team-directory">
-        <a href="spielplan.html?club=asv" class="team-directory-row">
-          <span class="team-index">01</span>
-          <span class="team-title">ASV München</span>
-          <span class="team-sport">Hockey</span>
-          <span class="team-groups">1. Damen · 1. Herren</span>
-          <span class="team-go">Termine ansehen ↗</span>
+      <div class="home-team-list">
+        <a class="home-team-row team-asv" href="spielplan.html?club=asv">
+          <span class="team-row-number">01</span>
+          <span class="team-row-name">ASV München</span>
+          <span class="team-row-sport">Hockey</span>
+          <span class="team-row-teams">1. Damen · 1. Herren</span>
+          <span class="team-row-arrow">↗</span>
         </a>
-        <a href="spielplan.html?club=fbc" class="team-directory-row">
-          <span class="team-index">02</span>
-          <span class="team-title">FBC München</span>
-          <span class="team-sport">Floorball</span>
-          <span class="team-groups">Damen · Herren I</span>
-          <span class="team-go">Termine ansehen ↗</span>
+        <a class="home-team-row team-fbc" href="spielplan.html?club=fbc">
+          <span class="team-row-number">02</span>
+          <span class="team-row-name">FBC München</span>
+          <span class="team-row-sport">Floorball</span>
+          <span class="team-row-teams">Damen · Herren I</span>
+          <span class="team-row-arrow">↗</span>
         </a>
+      </div>
+      <div class="home-sports-stamp" aria-hidden="true">
+        <span>H</span><span>+</span><span>F</span>
       </div>
     </section>
 
-    <section class="editorial-venues" id="spielorte" aria-labelledby="venues-heading">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">VOR ORT</p>
-          <h2 id="venues-heading">Wo gespielt wird.</h2>
-        </div>
-        <p>Einige der Münchner Hallen und Plätze, an denen die Heimspiele stattfinden.</p>
+    <section class="home-project-section" id="projekt" aria-labelledby="project-heading">
+      <div class="project-poster">
+        <span class="project-poster-top">MÜNCHEN / SAISON 26—27</span>
+        <strong>Mehr<br>Sport.<br><em>Weniger<br>Suchen.</em></strong>
+        <span class="project-poster-bottom">msk/ — EIN GEMEINSAMER SPIELPLAN</span>
       </div>
-      <div id="home-venues" class="home-venues">
-        <p class="loading-note">Spielorte werden geladen …</p>
-      </div>
-      <a class="plain-arrow-link" href="spielplan.html#karte">Alle Spielorte und Anfahrten ↗</a>
-    </section>
-
-    <section class="editorial-project" id="projekt" aria-labelledby="project-heading">
-      <div class="project-heading">
-        <p class="section-kicker">ÜBER DAS PROJEKT</p>
-        <h2 id="project-heading">Ein gemeinsamer Überblick. Nicht vier verschiedene Spielpläne.</h2>
-      </div>
-      <div class="project-body">
-        <p>Der Münchner Sportkalender ist ein unabhängiges Projekt. Er bündelt öffentlich zugängliche Spielansetzungen der ersten Damen- und Herrenmannschaften von ASV München und FBC München.</p>
-        <p>Die Angaben stammen aus den jeweiligen Vereins- und Ligadiensten. Spielzeiten und Spielorte können sich ändern; vor der Anreise bitte die Originalquelle prüfen.</p>
-        <div class="source-links" id="home-sources">
-          <a href="spielplan.html#info">Quellen und Datenstand ansehen ↗</a>
+      <div class="project-copy">
+        <span class="home-eyebrow">WAS IST DAS HIER?</span>
+        <h2 id="project-heading">Ein Kalender.<br>Kein Vereinskanal.</h2>
+        <p>Der Münchner Sportkalender ist ein unabhängiges Projekt. Er bündelt öffentlich zugängliche Spielansetzungen der ersten Damen- und Herrenmannschaften von ASV München und FBC München – damit du nicht vier verschiedene Spielpläne durchsuchen musst.</p>
+        <p>Die Daten stammen aus den jeweiligen Vereins- und Ligadiensten. Spielzeiten und Spielorte können sich ändern; vor der Anreise bitte die Originalquelle prüfen.</p>
+        <div class="project-links">
+          <a href="spielplan.html#info">Quellen und Hinweise <span>↗</span></a>
+          <a href="spielplan.html#karte">Spielorte ansehen <span>↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="editorial-subscribe">
+    <section class="home-subscribe">
       <div>
-        <p class="section-kicker">IM KALENDER BEHALTEN</p>
-        <h2>Alle Spieltage<br>auf einen Blick.</h2>
+        <span class="home-eyebrow">NICHT VERPASSEN</span>
+        <h2>Die Saison<br>im Kalender.</h2>
       </div>
-      <p>Abonniere den Spielplan in deiner Kalender-App. Neue und geänderte Termine werden über den Kalenderfeed übernommen.</p>
-      <a href="spielplan.html#abo">Kalender abonnieren ↗</a>
+      <p>Abonniere alle Begegnungen direkt in deiner Kalender-App. Neue und geänderte Termine werden über den Kalenderfeed übernommen.</p>
+      <a href="spielplan.html#abo">Kalender abonnieren <span>↗</span></a>
     </section>
   </main>
 
-  <footer class="editorial-footer">
-    <a class="footer-brand" href="index.html">msk<span>/</span></a>
+  <footer class="home-footer">
+    <a class="footer-logo" href="index.html">msk<span>/</span></a>
     <span>Unabhängiger Sportkalender · München · Saison 2026/27</span>
-    <a href="spielplan.html">Spielplan ↑</a>
+    <a href="spielplan.html">Zum Spielplan ↑</a>
   </footer>
-
   <script>
     (() => {
       const body = document.body;
-      const button = document.getElementById('palette-control');
+      const paletteButtons = [...document.querySelectorAll('[data-palette-choice]')];
       const saved = (() => { try { return localStorage.getItem('msk-home-palette'); } catch { return null; } })();
-      const apply = mode => {
+      const applyPalette = mode => {
         body.dataset.homePalette = mode;
-        const mono = mode === 'mono';
-        button.setAttribute('aria-pressed', String(mono));
-        button.innerHTML = mono ? 'Bunt <span>◉</span>' : 'S/W <span>○</span>';
+        paletteButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.paletteChoice === mode)));
       };
-      apply(saved === 'mono' ? 'mono' : 'color');
-      button.addEventListener('click', () => {
-        const mode = body.dataset.homePalette === 'mono' ? 'color' : 'mono';
-        apply(mode);
+      applyPalette(saved === 'mono' ? 'mono' : 'color');
+      paletteButtons.forEach(button => button.addEventListener('click', () => {
+        const mode = button.dataset.paletteChoice;
+        applyPalette(mode);
         try { localStorage.setItem('msk-home-palette', mode); } catch {}
+      }));
+      const menuButton = document.getElementById('home-menu-toggle');
+      const menu = document.getElementById('home-menu');
+      const closeMenu = () => {
+        menu.hidden = true;
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.querySelector('span').textContent = '＋';
+      };
+      menuButton.addEventListener('click', () => {
+        const open = menu.hidden;
+        menu.hidden = !open;
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.querySelector('span').textContent = open ? '×' : '＋';
+      });
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+      document.addEventListener('click', event => {
+        if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
       });
     })();
   </script>
