@@ -50,7 +50,7 @@
     const venue = String(event.venue || '').trim();
     if (!venue || /spielort (?:nicht angegeben|noch unbekannt)/i.test(venue)) return 'Spielort folgt';
     const tail = venue.split(',').map(part => part.trim()).filter(Boolean).pop() || venue;
-    const postalCity = tail.match(/^\\d{5}\\s+(.+)$/);
+    const postalCity = tail.match(/^[0-9]{5} (.+)$/);
     return postalCity ? postalCity[1] : tail;
   };
   const renderPosters = () => {
