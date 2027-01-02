@@ -46,6 +46,13 @@
     }
   }
 
+  const compactVenue = event => {
+    const venue = String(event.venue || '').trim();
+    if (!venue || /spielort (?:nicht angegeben|noch unbekannt)/i.test(venue)) return 'Spielort folgt';
+    const tail = venue.split(',').map(part => part.trim()).filter(Boolean).pop() || venue;
+    const postalCity = tail.match(/^\\d{5}\\s+(.+)$/);
+    return postalCity ? postalCity[1] : tail;
+  };
   const renderPosters = () => {
     if (!postersHost) return;
     const pool = upcoming.filter((e,index) => {
@@ -62,15 +69,19 @@
     postersHost.innerHTML = shown.map((e,index) => {
       const d = dateParts(e.date);
       const time = e.time || 'Zeit offen';
-      const isHockey = e.sport === 'Hockey';
-      const symbol = isHockey ? 'H' : 'F';
       const layout = (index % 6) + 1;
       const title = eventTitle(e);
-      return '<a class="match-poster poster-layout-' + layout + ' poster-club-' + esc(e.club) + '" data-symbol="' + symbol + '" href="spielplan.html?event=' + encodeURIComponent(e.id) + '" aria-label="Details zur Begegnung: ' + esc(title) + '">' +
-        '<span class="poster-topline"><span>' + esc(clubName(e)) + ' / ' + esc(e.team || '') + '</span><span>' + esc(e.sport || '') + '</span></span>' +
-        '<span class="poster-date-block"><strong>' + esc(d.day) + '</strong><span>' + esc(d.shortMonth) + '</span></span>' +
-        '<strong class="poster-opponents">' + esc(e.homeTeam || e.team || clubName(e)) + '<br><span>–</span> ' + esc(e.awayTeam || e.competition || '') + '</strong>' +
-        '<span class="poster-foot"><span>' + esc(e.competition || e.discipline || '') + '<br>' + esc(eventPlace(e)) + '</span><strong>' + esc(time) + ' ↗</strong></span>' +
+      const home = e.homeTeam || e.team || clubName(e);
+      const away = e.awayTeam || e.competition || '';
+      const location = compactVenue(e);
+      const placeLabel = e.homeAway === 'heim' ? 'Heim' : e.homeAway === 'auswaerts' ? 'Auswärts' : 'Spieltag';
+      const date = new Date(e.date + 'T12:00:00');
+      const weekday = new Intl.DateTimeFormat('de-DE',{weekday:'short'}).format(date).replace('.','');
+      return '<a class="match-poster poster-layout-' + layout + ' poster-club-' + esc(e.club) + '" href="spielplan.html?event=' + encodeURIComponent(e.id) + '" aria-label="Details zur Begegnung: ' + esc(title) + '">' +
+        '<span class="poster-topline"><span class="poster-club-line">' + esc(clubName(e)) + ' / ' + esc(e.team || '') + '</span><span class="poster-sport">' + esc(e.discipline || e.sport || '') + '</span></span>' +
+        '<span class="poster-date-block"><strong>' + esc(d.day) + '</strong><span>' + esc(d.shortMonth) + '</span><small>' + esc(weekday) + '</small></span>' +
+        '<strong class="poster-opponents"><span class="poster-team-home">' + esc(home) + '</span><span class="poster-vs">gegen</span><span class="poster-team-away">' + esc(away) + '</span></strong>' +
+        '<span class="poster-foot"><span class="poster-foot-info"><span class="poster-league">' + esc(e.competition || e.discipline || '') + '</span><span class="poster-location"><b>' + esc(placeLabel) + '</b><span> · ' + esc(location) + '</span></span></span><strong class="poster-time">' + esc(time) + ' <span>↗</span></strong></span>' +
       '</a>';
     }).join('');
   };
